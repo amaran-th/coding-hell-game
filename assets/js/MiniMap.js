@@ -11,17 +11,9 @@ class MiniMap extends Phaser.Scene {
         
     }
     create () {
-        //this.stageNum
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', '/stage/check', true);
-        xhr.setRequestHeader('Content-type', 'application/json');
-        xhr.send();
-
-        xhr.addEventListener('load', function() {
-        var result = JSON.parse(xhr.responseText);
-        console.log("[minimap] 현재 스테이지는 : " + result.stage + " ========")
-        stage = result.stage;
-        });
+        // 스테이지 진행 상태를 localStorage에서 읽어옴
+        stage = parseInt(localStorage.getItem('codingHell_stage') || '0');
+        console.log("[minimap] 현재 스테이지는 : " + stage + " ========");
 
         var background=this.add.image(0,0,"map_background").setOrigin(0,0);    //이미지 중심을 0,0 위치로 잡는다.
         var stage_1=this.add.image(80,70,"stage_1_button").setOrigin(0,0);
