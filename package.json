@@ -1,7 +1,7 @@
 {
-  "name": "testgame",
+  "name": "coding-hell",
   "version": "1.0.0",
-  "description": "snake game",
+  "description": "Web game to learn C language grammar through block coding",
   "main": "index.js",
   "scripts": {
     "start": "nodemon index",
@@ -32,10 +32,10 @@
   "devDependencies": {},
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SongSeyeon/C_Game_deVeloper.git"
+    "url": "git+https://github.com/amaran-th/coding-hell-game.git"
   },
   "bugs": {
-    "url": "https://github.com/SongSeyeon/C_Game_deVeloper/issues"
+    "url": "https://github.com/amaran-th/coding-hell-game/issues"
   },
-  "homepage": "https://github.com/SongSeyeon/C_Game_deVeloper#readme"
+  "homepage": "https://github.com/amaran-th/coding-hell-game#readme"
 }
