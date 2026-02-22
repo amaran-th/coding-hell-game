@@ -1,4 +1,6 @@
 //import RexUIPlugin from 'node_modules/phaser3-rex-plugins/templates/ui/ui-plugin'
+import Start from "./StartScene.js";
+import MiniMap from "./MiniMap.js";
 import ZeroStage from "./ZeroStage.js";
 import TestScene from "./TestScene.js";
 import FirstStage from "./stages/FirstStage.js";

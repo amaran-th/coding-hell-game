@@ -2,6 +2,8 @@ import Player from "../Player.js";
 import Inventory from "../Inventory.js";
 import Dialog from "../Dialog.js";
 import Command from "../Command.js";
+import StageManager from "../StageManager.js";
+import { gameState } from "../gameState.js";
 
 var inZone3_1 = false;
 var inZone3_2 = false;
@@ -19,7 +21,7 @@ export default class ThirdStage_0 extends Phaser.Scene {
     }
 
     create () {
-        this.isstage = new Stage(this);
+        this.isstage = new StageManager(this);
 
         //this.inventory = new Inventory(this);
         this.dialog = new Dialog(this);
@@ -154,11 +156,11 @@ export default class ThirdStage_0 extends Phaser.Scene {
             this.scene.run("minimap");
         },this);***/
 
-        stagenum = 3.1;
+        gameState.stagenum = 3.1;
 
         //처음 시작하면 .....
         //초반 대사
-        if (stage==4){
+        if (gameState.stage==4){
             //나중에 플레이가 빵집 들어가서 퀘스트받으면 stage값 1증가.
             this.player.playerPaused = true; //대사가 다 나오면 플레이어가 다시 움직이도록
             this.stage3_0_1();
@@ -166,7 +168,6 @@ export default class ThirdStage_0 extends Phaser.Scene {
         this.cameras.main.fadeIn(1000,0,0,0);
         
         this.isdownX=true; //x키 중복 방지. 이거 안하면 안됨
-        this.is_update_stage = true;
 
     }
 
@@ -234,24 +235,17 @@ export default class ThirdStage_0 extends Phaser.Scene {
             this.pressX_3.y = this.player.player.y-100;
             this.pressX_3.setVisible(true);
 
-        
-            if (this.is_update_stage){
-                this.update_stage();
-                
-            }
-            
-            if (this.keyX.isDown&&stage>5){ //5보다 클시에만(퀘스트 못깼다면 stage = 5) 다음 스테이지로 이동.
+            if (this.keyX.isDown&&gameState.stage>5){ //5보다 클시에만(퀘스트 못깼다면 stage = 5) 다음 스테이지로 이동.
                 console.log("[맵이동] stage4 으로");
                 this.command.remove_phone(this);
-                this.scene.switch('fourth_stage'); 
-            }else if(this.keyX.isDown&&stage<=5&&this.isdownX){ //스테이지 클리어 못하고 stage4 나가려할때
+                this.scene.switch('fourth_stage');
+            }else if(this.keyX.isDown&&gameState.stage<=5&&this.isdownX){ //스테이지 클리어 못하고 stage4 나가려할때
                 this.isdownX=false;
                 this.stage3_0_2();
-                
+
             }
         }else {
             this.pressX_3.setVisible(false);
-            this.is_update_stage = true;
         }
         inZone3_2 = false;
         inZone3_3 = false;
@@ -297,21 +291,4 @@ export default class ThirdStage_0 extends Phaser.Scene {
                 });
 
     }   
-    update_stage(){
-
-        /***  stage값 가져오기 ***/ //페이지를 다시 시작하지 않는 이상 적용이 안되서
-        //따로 stage 값 가져옴.
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', '/stage/check', true);
-        xhr.setRequestHeader('Content-type', 'application/json');
-        xhr.send();
-
-        xhr.addEventListener('load', function() {
-        var result = JSON.parse(xhr.responseText);
-        console.log("======== 현재 스테이지는 : " + result.stage + " ========")
-        stage = result.stage;
-        });
-
-        this.is_update_stage = false;
-    } 
 }

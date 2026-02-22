@@ -2,9 +2,12 @@ import Player from "../Player.js";
 import Inventory from "../Inventory.js";
 import Dialog from "../Dialog.js";
 import Command from "../Command.js";
+import BaseStage from "../BaseStage.js";
+import StageManager from "../StageManager.js";
+import { gameState } from "../gameState.js";
 var inZone1_1;
 var inZone1_2;
-export default class FirstStage extends Phaser.Scene {   
+export default class FirstStage extends BaseStage {   
     constructor(){ 
         console.log('firststage');
         super("first_stage"); //identifier for the scene
@@ -15,7 +18,7 @@ export default class FirstStage extends Phaser.Scene {
     }
     
     create () {
-        this.isstage = new Stage(this);//stage관련 
+        this.isstage = new StageManager(this);//stage관련
         //this.inventory = new Inventory(this);
         this.dialog = new Dialog(this);
 
@@ -169,13 +172,13 @@ export default class FirstStage extends Phaser.Scene {
             this.scene.run("minimap");
         },this);
 ***/
-        stagenum = 1;
+        gameState.stagenum = 1;
 
         /** 초반 대사 **/
         this.cameras.main.fadeIn(1000,0,0,0);
 
         //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-        if (stage==1){
+        if (gameState.stage==1){
             this.player.playerPaused = true; //대사가 다 나오면 플레이어가 다시 움직이도록
             this.stage1_1();
 
@@ -340,12 +343,12 @@ export default class FirstStage extends Phaser.Scene {
             this.pressX_2.x = this.player.player.x-50;
             this.pressX_2.y = this.player.player.y-100;
             this.pressX_2.setVisible(true);
-            if (this.keyX.isDown&&stage>1){ // 스테이지 클리어해야 나감.
+            if (this.keyX.isDown&&gameState.stage>1){ // 스테이지 클리어해야 나감.
                 console.log("===[맵이동] stage2 으로===");
                 console.log("[맵이동] stage2 으로");
                 this.command.remove_phone(this);
-                this.scene.switch('second_stage'); 
-            }else if(this.keyX.isDown&&stage<=1&&this.isdownX){ //스테이지 클리어 못하고 나가려할때
+                this.scene.switch('second_stage');
+            }else if(this.keyX.isDown&&gameState.stage<=1&&this.isdownX){ //스테이지 클리어 못하고 나가려할때
                 this.isdownX=false;
                 this.stage1_9();
             }

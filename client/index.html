@@ -6,15 +6,10 @@
 
   <!--
     비모듈 전역 스크립트 — Vite 번들보다 먼저 로드되어야 함.
-    (Phaser, Start, MiniMap, CodePiece, UniqueCodepiece, Stage 클래스를
-     window 전역으로 제공하므로 순서 변경 금지)
+    UniqueCodepiece만 아직 전역으로 로드 (FourthStage/FifthStage에서 사용)
   -->
   <script src="/assets/js/phaser.min.js"></script>
-  <script src="/assets/js/Start.js"></script>
-  <script src="/assets/js/MiniMap.js"></script>
-  <script src="/assets/js/CodePiece.js"></script>
   <script src="/assets/js/UniqueCodepiece.js"></script>
-  <script src="/assets/js/Stage.js"></script>
 
   <!-- Vite 진입점: 모든 ES 모듈을 하나의 번들로 묶음 -->
   <script type="module" src="/src/main.js"></script>

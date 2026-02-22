@@ -492,26 +492,32 @@ class Dialog {
 ## 작업 재개 시 체크리스트
 
 ```
-[ ] Phase 1: 백엔드 버그/보안 수정
-    [ ] dotenv 도입, 시크릿 .env로 이동
-    [ ] race condition 수정 (await 추가)
-    [ ] C 컴파일 타임아웃 및 파일 삭제
-    [ ] User 모델 unique 제약
-    [ ] 전역 에러 핸들러
+[x] Phase 1: 백엔드 버그/보안 수정          ← 완료
+    [x] dotenv 도입, 시크릿 .env로 이동
+    [x] race condition 수정 (await 추가)
+    [x] C 컴파일 타임아웃 및 파일 삭제
+    [x] User 모델 unique 제약
+    [x] 전역 에러 핸들러
 
-[ ] Phase 2: Vite + TypeScript 도입
-    [ ] 의존성 설치
-    [ ] vite.config.ts 작성
-    [ ] 파일 구조 이동
-    [ ] game.html → client/index.html (script 태그 제거)
+[x] Phase 2: Vite + TypeScript 도입         ← 완료
+    [x] 의존성 설치
+    [x] vite.config.ts 작성
+    [x] 파일 구조 이동
+    [x] game.html → client/index.html (script 태그 제거)
 
-[ ] Phase 3: 프론트엔드 아키텍처
-    [ ] api.ts (XHR → fetch)
-    [ ] constants.ts
-    [ ] BaseStage.ts 추상 클래스
-    [ ] DragAndDrop 배열 기반 리팩터링
-    [ ] 이벤트 리스너 누수 수정
-    [ ] Player.ts 상속 수정
+[x] Phase 3: 프론트엔드 아키텍처            ← 완료
+    [x] gameState.ts (전역 변수 → 모듈)
+    [x] api.ts (XHR → fetch)
+    [x] constants.ts
+    [x] BaseStage.ts 추상 클래스
+    [x] DragAndDrop 배열 기반 리팩터링
+    [x] 이벤트 리스너 누수 수정
+    [x] Player.ts 상속 수정
+    [x] 글로벌 스크립트 → ES 모듈 전환
+        (StartScene.js, MiniMap.js, StageManager.js, CodePiece.js)
+    [x] 모든 스테이지 파일 업데이트
+        (ZeroStage, FirstStage~SixthStage, ThirdStage_0)
+    [x] index.html script 태그 7개 → 2개
 
 [ ] Phase 4: 대사 데이터 분리
     [ ] dialogues/*.json 생성
@@ -521,7 +527,199 @@ class Dialog {
     [ ] console.log 제거
     [ ] 주석 코드 삭제
     [ ] README.md 갱신
+
+[ ] Phase 3 잔여 (UniqueCodePiece ES 모듈 전환)
+    [ ] client/src/UniqueCodepiece.js 생성 (public에서 이동)
+    [ ] index.html UniqueCodepiece.js 전역 태그 제거
+    [ ] globals.d.ts UniqueCodePiece 선언 제거
 ```
+
+---
+
+## 실제 구현 내용 (Phase 1 ~ 3)
+
+> 계획 대비 실제로 수행된 작업을 기록. 주요 변경사항 위주.
+
+---
+
+### Phase 1 — 백엔드 보안/버그 수정 (완료)
+
+- `server/index.ts`: `require('dotenv').config()` 추가, `SESSION_SECRET` 환경변수화
+- `server/routes/stage.ts`: `User.update()` / `User.destroy()` 앞에 `await` 추가
+- `server/routes/login.ts`: `null` 가드 추가, try-catch 보강
+- `server/index.ts`: GCC 컴파일·실행에 `timeout` 옵션 추가, 사후 파일 삭제(`fs.unlink`)
+- `server/models/User.ts`: `id` 필드 `unique: true` 추가
+- `server/index.ts`: 전역 에러 핸들러 미들웨어 추가
+
+---
+
+### Phase 2 — Vite + TypeScript 빌드 도입 (완료)
+
+- `vite.config.ts` 생성: `root: 'client'`, 백엔드 프록시 설정
+- `client/` 폴더 신설, `client/src/`, `client/public/` 구조화
+- `assets/js/` → `client/src/` 이동
+- `assets/images/` → `client/public/images/`, `assets/*.json` → `client/public/` 이동
+- `views/game.html` → `client/index.html` (script 태그 31개 제거 후 Vite 진입점 적용)
+- `client/src/main.js` 작성 (Phaser 게임 설정 + 씬 등록)
+- `tsconfig.json` 작성 (strict, ES2020)
+- `package.json` 스크립트: `dev:server`, `dev:client`, `build`, `start` 추가
+
+---
+
+### Phase 3 — 프론트엔드 아키텍처 정비 (완료)
+
+#### 새로 생성된 파일
+
+| 파일 | 역할 |
+|------|------|
+| `client/src/gameState.ts` | 전역 변수(`stage`, `stagenum`, `playerX`, `username`, `codepieceStringArr`) → 단일 모듈 |
+| `client/src/api.ts` | `compileCode()` fetch 래퍼 (XHR 대체) |
+| `client/src/constants.ts` | `PLAYER_SPEED`, `JUMP_VELOCITY`, `CODE_PIECE_FONT` 등 공통 상수 |
+| `client/src/BaseStage.ts` | 모든 스테이지의 공통 필드/메서드 추상 클래스 |
+| `client/src/StartScene.js` | `public/assets/js/Start.js` → ES 모듈 전환 |
+| `client/src/MiniMap.js` | `public/assets/js/MiniMap.js` → ES 모듈 전환 |
+| `client/src/StageManager.js` | `public/assets/js/Stage.js` → ES 모듈 전환 |
+| `client/src/CodePiece.js` | `public/assets/js/CodePiece.js` → ES 모듈 전환 |
+
+#### BaseStage.ts 핵심 필드 (모든 스테이지에서 공유)
+
+```ts
+dragAndDropZones: any[] = []        // draganddrop_1~N 대체
+dropZoneOffsets: number[] = []      // dropzone_N_x 대체
+dropStates: number[] = []           // drop_state_N 대체
+codeZones: (string|undefined)[] = [] // code_zone_N 대체
+codeapp_onoff_state: number = 0
+app_code_text: string = ''
+contenttext: string = ''
+out: string = ''
+```
+
+#### DragAndDrop.js — if-else 14개 → 배열 인덱스
+
+```js
+// 수정 전: 14개 if-else 블록
+if (dropZone.name == "1") { scene.code_zone_1 = ...; this.dropzone = 1; }
+else if (dropZone.name == "2") { scene.code_zone_2 = ...; this.dropzone = 2; }
+// ... × 14
+
+// 수정 후: 인덱스 하나로
+const idx = parseInt(dropZone.name) - 1;
+scene.codeZones[idx] = gameObject._text;
+this.dropzone = idx;
+```
+
+`setTimeout` → `scene.time.delayedCall` 교체 (Phaser 씬 라이프사이클과 연동)
+
+#### Command.js — 이벤트 리스너 누수 수정
+
+```js
+// 수정 전: update()에서 매 프레임 등록
+update() { this.entire_code_button.on('pointerdown', () => { ... }); }
+
+// 수정 후: constructor에서 1회 등록 + state 변수로 토글
+constructor(...) {
+  this.entire_code_button.on('pointerdown', () => {
+    if (state === 0) { ...; state = 1; }
+    else { ...; state = 0; }
+  });
+}
+```
+
+#### Inventory.js — 이벤트 리스너 누수 수정 + 루프
+
+```js
+// update()에서 매 프레임 등록하던 것 → create()에서 1회
+this.inventory_button.on('pointerdown', () => {
+  scene.invenIn = !scene.invenIn;
+  this.inventoryBody.y = scene.invenIn ? 120 : 600;
+});
+
+// 14개 if → 루프
+for (let i = 0; i < (scene.dragAndDropZones?.length ?? 0); i++) {
+  if (scene.dragAndDropZones[i]) scene.dragAndDropZones[i].onoffwithcommand(scene, scene.invenIn);
+}
+```
+
+#### Player.js — 잘못된 상속 수정
+
+```js
+// 수정 전
+export default class Player extends Phaser.Scene { constructor(...) { super("Player"); } }
+
+// 수정 후
+export default class Player { constructor(scene, x, y) { ... } }
+```
+
+#### Command.js — XHR → api.ts의 compileCode()
+
+```js
+// 수정 전: 20줄 XHR 보일러플레이트
+const xhr = new XMLHttpRequest();
+xhr.open('POST', '/form_receive');
+...
+
+// 수정 후
+import { compileCode } from './api.js';
+const result = await compileCode(code);
+```
+
+#### ThirdStage_0.js — XHR 스테이지 동기화 제거
+
+`update_stage()` 메서드 전체 삭제. `gameState.stage`가 항상 최신 상태이므로 서버 폴링 불필요.
+
+#### 각 스테이지 파일 변경 요약
+
+| 파일 | 주요 변경 |
+|------|-----------|
+| `ZeroStage.js` | `stage` 전역 → `gameState.stage`, `StageManager` import |
+| `FirstStage.js` | `BaseStage` 상속, `StageManager` import, `gameState` 전환 |
+| `SecondStage.js` | `BaseStage` 상속, `dragAndDropZones[]` 배열, `gameState` 전환 |
+| `ThirdStage.js` | `BaseStage` 상속, `reset_before_mission()` 루프화, `gameState` 전환 |
+| `ThirdStage_0.js` | `StageManager` import, `gameState` 전환, XHR `update_stage()` 삭제 |
+| `FourthStage.js` | `BaseStage` 상속, 3개 드롭존 배열화, `gameState` 전환 |
+| `FifthStage.js` | `BaseStage` 상속, 8개 드롭존 배열화, `gameState` 전환 |
+| `SixthStage.js` | `BaseStage` 상속, `CodePiece` import, `gameState` 전환 |
+
+#### index.html — script 태그 정리
+
+```html
+<!-- 수정 전: 7개 전역 태그 -->
+<script src="/assets/js/phaser.min.js"></script>
+<script src="/assets/js/Start.js"></script>
+<script src="/assets/js/MiniMap.js"></script>
+<script src="/assets/js/Stage.js"></script>
+<script src="/assets/js/CodePiece.js"></script>
+<script src="/assets/js/UniqueCodepiece.js"></script>
+<script type="module" src="/src/main.js"></script>
+
+<!-- 수정 후: 2개 (UniqueCodePiece는 FourthStage/FifthStage 의존성으로 유지) -->
+<script src="/assets/js/phaser.min.js"></script>
+<script src="/assets/js/UniqueCodepiece.js"></script>
+<script type="module" src="/src/main.js"></script>
+```
+
+#### 삭제된 파일
+
+- `client/public/assets/js/Start.js`
+- `client/public/assets/js/MiniMap.js`
+- `client/public/assets/js/Stage.js`
+- `client/public/assets/js/CodePiece.js`
+
+#### 빌드 결과
+
+```
+✓ 29 modules transformed.
+✓ built in 496ms
+```
+
+---
+
+### Phase 3 잔여 — UniqueCodePiece ES 모듈 전환 (미완료)
+
+FourthStage, FifthStage에서 `UniqueCodePiece`를 전역 클래스로 사용 중.
+전환하려면 `client/src/UniqueCodepiece.js` 생성 후
+해당 스테이지에서 `import UniqueCodePiece from '../UniqueCodepiece.js'` 추가 필요.
+그 전까지는 `public/assets/js/UniqueCodepiece.js` + `globals.d.ts` 전역 선언 유지.
 
 ---
 

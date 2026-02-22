@@ -3,13 +3,17 @@ import Inventory from "../Inventory.js";
 import Dialog from "../Dialog.js";
 import Command from "../Command.js";
 import DragAndDrop from "../DragAndDrop.js";
+import BaseStage from "../BaseStage.js";
+import StageManager from "../StageManager.js";
+import CodePiece from "../CodePiece.js";
+import { gameState, addCodePiece } from "../gameState.js";
 
 var tag_drop_state = false; // temp 가 드랍존에 들어가면 텍스트 오브젝트만 남도록
 var tag_text = '';
 var isDragging = false;
 var inZone2_1;
 var inZone2_2;
-export default class SecondStage extends Phaser.Scene {   
+export default class SecondStage extends BaseStage {   
     constructor(){ 
         super("second_stage"); //identifier for the scene
     }
@@ -20,7 +24,7 @@ export default class SecondStage extends Phaser.Scene {
     }
     
     create () {
-        this.isstage = new Stage(this);//stage관련 
+        this.isstage = new StageManager(this);//stage관련
         this.inventory = new Inventory(this);
         this.dialog = new Dialog(this);
 
@@ -309,8 +313,8 @@ export default class SecondStage extends Phaser.Scene {
         /** 인벤토리 만들기 **/     
         this.inven = this.inventory.create(this);
         this.code_piece = new CodePiece(this); // 코드조각 클래스 호출 (inven보다 뒤에 호출해야 inven 위에 올라감)
-        if (codepiece_string_arr.indexOf('printf') != -1) { // 코드조각 중복 사용
-            this.code_piece.code_piece_for_repetition(this, 'printf', 15, 130 + codepiece_string_arr.indexOf('printf')*30, 1);
+        if (gameState.codepieceStringArr.indexOf('printf') != -1) { // 코드조각 중복 사용
+            this.code_piece.code_piece_for_repetition(this, 'printf', 15, 130 + gameState.codepieceStringArr.indexOf('printf')*30, 1);
         }
 
 
@@ -429,15 +433,15 @@ export default class SecondStage extends Phaser.Scene {
         //초반 대사
         this.cameras.main.fadeIn(1000,0,0,0);
     
-        if (stage==2){ //처음 (stage = 2)
+        if (gameState.stage==2){ //처음 (stage = 2)
             this.player.playerPaused = true; //대사가 다 나오면 플레이어가 다시 움직이도록
-            this.stage2_1(); 
+            this.stage2_1();
             this.mission1Complete = false;
             this.cantGoFarther = true;
 
             this.beforeItemGet = true; //한 번만 뜨도록
         }
-        else if (stage == 3){//할아버지 미션 성공했을때(stage = 3)
+        else if (gameState.stage == 3){//할아버지 미션 성공했을때(stage = 3)
             this.mission1Complete = true;
             this.cantGoFarther = false;
 
@@ -493,7 +497,7 @@ export default class SecondStage extends Phaser.Scene {
 
 
         //미니맵에서 사용할 전역변수
-        stagenum = 2;
+        gameState.stagenum = 2;
 
         
         //this.mission1Complete = true;    //두번째 미션 먼저보고싶을때 활성화
@@ -592,50 +596,32 @@ export default class SecondStage extends Phaser.Scene {
         if (tag_drop_state) { // 태그가 드랍됐으면 태그조각이 생성될 드랍존 위치를 파악해 태그조각을 생성해줌
             var tag_x; // 태그조각 생성될 x좌표
             var tag_y; // 태그조각 생성될 y좌표
-            if (this.drop_state_1 == 0 && this.code_zone_1 == tag_text) { // 같은 문자열이더라도 드랍존에 이미 생성되어 있으면 해당 부분이 아닌 다른 드랍존에 생성하기 위해 this.drop_state 조건에 포함시켜 줌  
-                //console.log("1");
-                tag_x = this.draganddrop_1.x - (this.draganddrop_1.width / 2) + 5;
-                tag_y = this.draganddrop_1.y - 15;
-                this.drop_state_1 = 1;
-            } else if (this.drop_state_2 == 0 && this.code_zone_2 == tag_text) {
-                //console.log("2");
-                tag_x = this.draganddrop_2.x - (this.draganddrop_2.width / 2) + 5;
-                tag_y = this.draganddrop_2.y - 15;
-                this.drop_state_2 = 1;
-            } else if (this.drop_state_3 == 0 && this.code_zone_3 == tag_text) {
-                //console.log("3");
-                tag_x = this.draganddrop_3.x - (this.draganddrop_3.width / 2) + 5;
-                tag_y = this.draganddrop_3.y - 15;
-                this.drop_state_3 = 1;
-            } else if (this.drop_state_4 == 0 && this.code_zone_4 == tag_text) {
-                //console.log("4");
-                tag_x = this.draganddrop_4.x - (this.draganddrop_4.width / 2) + 5;
-                tag_y = this.draganddrop_4.y - 15;
-                this.drop_state_4 = 1;
-            } else if (this.drop_state_5 == 0 && this.code_zone_5 == tag_text) {
-                //console.log("5");
-                tag_x = this.draganddrop_5.x - (this.draganddrop_5.width / 2) + 5;
-                tag_y = this.draganddrop_5.y - 15;
-                this.drop_state_5 = 1;
-            } else if (this.drop_state_6 == 0 && this.code_zone_6 == tag_text) {
-                //console.log("6");
-                tag_x = this.draganddrop_6.x - (this.draganddrop_6.width / 2) + 5;
-                tag_y = this.draganddrop_6.y - 15;
-                this.drop_state_6 = 1;
+            // 6개 드랍존에 대해 배열로 처리 (drop_state_N은 tag 배치 여부 트래킹)
+            const tagStates = [this.drop_state_1, this.drop_state_2, this.drop_state_3, this.drop_state_4, this.drop_state_5, this.drop_state_6];
+            for (let zi = 0; zi < Math.min(6, this.dragAndDropZones.length); zi++) {
+                const dz = this.dragAndDropZones[zi];
+                if (!dz) continue;
+                if (tagStates[zi] == 0 && this.codeZones[zi] == tag_text) {
+                    tag_x = dz.x - (dz.width / 2) + 5;
+                    tag_y = dz.y - 15;
+                    tagStates[zi] = 1;
+                    break;
+                }
             }
+            this.drop_state_1 = tagStates[0] ?? 0;
+            this.drop_state_2 = tagStates[1] ?? 0;
+            this.drop_state_3 = tagStates[2] ?? 0;
+            this.drop_state_4 = tagStates[3] ?? 0;
+            this.drop_state_5 = tagStates[4] ?? 0;
+            this.drop_state_6 = tagStates[5] ?? 0;
 
-            //console.log(this.drop_state_1 + " " + this.drop_state_2 + " " + this.drop_state_3 + " " + this.drop_state_4 + " " + this.drop_state_5 + " " + this.drop_state_6);
-            //console.log(this.code_zone_1 + " " + this.code_zone_2 + " " + this.code_zone_3 + " " + this.code_zone_4 + " " + this.code_zone_5 + " " + this.code_zone_6);
-            
             var tag_not_codepiece = true; // 텍스트 오브젝트 tag만 생성하고 codepiece는 생성하지 않기 위한 상태변수
-            
-            for (var code_piece_text of codepiece_string_arr){ 
+
+            for (var code_piece_text of gameState.codepieceStringArr){
                 if (tag_text == code_piece_text) {
                     tag_not_codepiece = false;
                     break;
                 }
-                
-            //console.log(tag_text + " vs " + code_piece_text);
             }
 
             if(tag_not_codepiece){ // 코드조각 아닌 태그만 텍스트 오브젝트 생성
@@ -644,31 +630,17 @@ export default class SecondStage extends Phaser.Scene {
 
             tag_drop_state = false; // 다른 태그 드랍할 때도 인식하게 하기 위해 false로 바꿔줌
         }
-        
+
         if (this.worldView.x != this.preworldview_x) { // 플레이어가 이동하면 태그조각도 플레이어 따라 이동
             for (var i = 0; i < this.tag_in_dropzone.length; i++) { // 드랍된 드랍존 위치 유지하면서 이동
-                // 조건 설명
-                // (this.code_zone_1 == this.tag_in_dropzone[i]._text) : 태그조각 문자열과 해당 드랍존에 들어간 문자열이 같을 때 (어떤 드랍존에 위치해있는 지 알아야지 그 드랍존에 맞춰서 위치 이동 가능)
-                // (this.tag_in_dropzone[i].x == this.draganddrop_1.x - (this.draganddrop_1.width / 2) + 5) : 같은 문자열일 경우 위의 조건에서 걸러지지 않음 -> 드랍존의 이전 위치와 비교해서 그 위치에 태그조각이 있을 경우를 추가 조건으로 줌
-                if ((this.code_zone_1 == this.tag_in_dropzone[i]._text) && (this.tag_in_dropzone[i].x == this.draganddrop_1.x - (this.draganddrop_1.width / 2) + 5)) { 
-                    this.tag_in_dropzone[i].x = this.worldView.x + this.dropzone1_x - (this.draganddrop_1.width / 2) + 5; // 현재 드랍존의 위치를 태그 조각에 반영 함.
+                for (let zi = 0; zi < Math.min(6, this.dragAndDropZones.length); zi++) {
+                    const dz = this.dragAndDropZones[zi];
+                    if (!dz) continue;
+                    const expectedX = dz.x - (dz.width / 2) + 5;
+                    if (this.codeZones[zi] == this.tag_in_dropzone[i]._text && this.tag_in_dropzone[i].x == expectedX) {
+                        this.tag_in_dropzone[i].x = this.worldView.x + this.dropZoneOffsets[zi] - (dz.width / 2) + 5;
+                    }
                 }
-                if ((this.code_zone_2 == this.tag_in_dropzone[i]._text) && (this.tag_in_dropzone[i].x == this.draganddrop_2.x - (this.draganddrop_2.width / 2) + 5)) { // 같은 태그라도 플레이어 따라 다 이동해야하므로 elseif 말고 if로 함
-                    this.tag_in_dropzone[i].x = this.worldView.x + this.dropzone2_x - (this.draganddrop_2.width / 2) + 5;
-                }
-                if ((this.code_zone_3 == this.tag_in_dropzone[i]._text) && (this.tag_in_dropzone[i].x == this.draganddrop_3.x - (this.draganddrop_3.width / 2) + 5)) { 
-                    this.tag_in_dropzone[i].x = this.worldView.x + this.dropzone3_x - (this.draganddrop_3.width / 2) + 5;
-                }
-                if ((this.code_zone_4 == this.tag_in_dropzone[i]._text) && (this.tag_in_dropzone[i].x == this.draganddrop_4.x - (this.draganddrop_4.width / 2) + 5)) { 
-                    this.tag_in_dropzone[i].x = this.worldView.x + this.dropzone4_x - (this.draganddrop_4.width / 2) + 5;
-                }
-                if ((this.code_zone_5 == this.tag_in_dropzone[i]._text) && (this.tag_in_dropzone[i].x == this.draganddrop_5.x - (this.draganddrop_5.width / 2) + 5)) { 
-                    this.tag_in_dropzone[i].x = this.worldView.x + this.dropzone5_x - (this.draganddrop_5.width / 2) + 5;
-                }
-                if ((this.code_zone_6 == this.tag_in_dropzone[i]._text) && (this.tag_in_dropzone[i].x == this.draganddrop_6.x - (this.draganddrop_6.width / 2) + 5)) { 
-                    this.tag_in_dropzone[i].x = this.worldView.x + this.dropzone6_x - (this.draganddrop_6.width / 2) + 5;
-                }
-                //console.log(i + "> " + this.tag_in_dropzone[i].x)
             }
             this.preworldview_x = this.worldView.x;
         }
@@ -720,14 +692,14 @@ export default class SecondStage extends Phaser.Scene {
             "}"
             
             
-            this.contenttext = 
-            "#include <stdio.h>\n" + 
+            this.contenttext =
+            "#include <stdio.h>\n" +
             "int main(){\n" +
-            "   "+"int "+this.code_zone_1+" = 45;\n" +
-            "   " + this.code_zone_2 + "(" + this.code_zone_3 + this.code_zone_4 + "30){\n" + //if(Temp>30)
-            "      " + this.code_zone_5 + "(\"더워요\");\n" +//printf("더워요");
+            "   "+"int "+this.codeZones[0]+" = 45;\n" +
+            "   " + this.codeZones[1] + "(" + this.codeZones[2] + this.codeZones[3] + "30){\n" + //if(Temp>30)
+            "      " + this.codeZones[4] + "(\"더워요\");\n" +//printf("더워요");
             "   " + "}else{\n" +
-            "      " + this.code_zone_6 + "(\"추워요\");\n" +
+            "      " + this.codeZones[5] + "(\"추워요\");\n" +
             "  "+"}\n" +
             "}"
             
@@ -749,10 +721,10 @@ export default class SecondStage extends Phaser.Scene {
             "int main(){\n" +
             "   "+"int water=0;\n"+
             "   "+"int ground=100;\n"+
-            "   "+ this.code_zone_1+ "(water"+ this.code_zone_2 + this.code_zone_3 +  "){\n" +
-            "      " + this.code_zone_4 + " = " + this.code_zone_5 + " + 1;\n" +
+            "   "+ this.codeZones[0]+ "(water"+ this.codeZones[1] + this.codeZones[2] +  "){\n" +
+            "      " + this.codeZones[3] + " = " + this.codeZones[4] + " + 1;\n" +
             "   }\n" +
-            "   " + this.code_zone_6 + "(\"water=%d\",water);\n"+
+            "   " + this.codeZones[5] + "(\"water=%d\",water);\n"+
             "}"
             
         }else{
@@ -829,10 +801,10 @@ export default class SecondStage extends Phaser.Scene {
         
         if(this.invenPlus) {
             //console.log("here");
-            if(stage<3){ //할버지 퀘스트 다 완료상태. 아이템 추가할 필요가 없음.
-                codepiece_string_arr[codepiece_string_arr.length] = 'if';
-                codepiece_string_arr[codepiece_string_arr.length] = '<';
-                codepiece_string_arr[codepiece_string_arr.length] = '>';
+            if(gameState.stage<3){ //할버지 퀘스트 다 완료상태. 아이템 추가할 필요가 없음.
+                addCodePiece('if');
+                addCodePiece('<');
+                addCodePiece('>');
 
                 this.code_piece.add_new_stage_codepiece(this);
             }
@@ -840,60 +812,47 @@ export default class SecondStage extends Phaser.Scene {
             this.invenPlus = false;
         }
         if(this.dropPlus){ //드랍존 추가
-            this.dropzone1_x = 855; // 드랍존 x좌표 (플레이어 따라 이동하는데 필요)
-            this.dropzone2_x = 805;
-            this.dropzone3_x = 895;
-            this.dropzone4_x = 965;
-            this.dropzone5_x = 828;
-            this.dropzone6_x = 828;
+            this.dropZoneOffsets = [855, 805, 895, 965, 828, 828];
 
-            this.draganddrop_1 = new DragAndDrop(this, this.dropzone1_x, 150, 80, 25).setRectangleDropZone(80, 25).setName("1");
-            this.draganddrop_2 = new DragAndDrop(this, this.dropzone2_x, 175, 80, 25).setRectangleDropZone(80, 25).setName("2");
-            this.draganddrop_3 = new DragAndDrop(this, this.dropzone3_x, 175, 80, 25).setRectangleDropZone(80, 25).setName("3");
-            this.draganddrop_4 = new DragAndDrop(this, this.dropzone4_x, 175, 40, 25).setRectangleDropZone(80, 25).setName("4");
-            this.draganddrop_5 = new DragAndDrop(this, this.dropzone5_x, 200, 80, 25).setRectangleDropZone(80, 25).setName("5");
-            this.draganddrop_6 = new DragAndDrop(this, this.dropzone6_x, 259, 80, 25).setRectangleDropZone(80, 25).setName("6");
+            this.dragAndDropZones[0] = new DragAndDrop(this, this.dropZoneOffsets[0], 150, 80, 25).setRectangleDropZone(80, 25).setName("1");
+            this.dragAndDropZones[1] = new DragAndDrop(this, this.dropZoneOffsets[1], 175, 80, 25).setRectangleDropZone(80, 25).setName("2");
+            this.dragAndDropZones[2] = new DragAndDrop(this, this.dropZoneOffsets[2], 175, 80, 25).setRectangleDropZone(80, 25).setName("3");
+            this.dragAndDropZones[3] = new DragAndDrop(this, this.dropZoneOffsets[3], 175, 40, 25).setRectangleDropZone(80, 25).setName("4");
+            this.dragAndDropZones[4] = new DragAndDrop(this, this.dropZoneOffsets[4], 200, 80, 25).setRectangleDropZone(80, 25).setName("5");
+            this.dragAndDropZones[5] = new DragAndDrop(this, this.dropZoneOffsets[5], 259, 80, 25).setRectangleDropZone(80, 25).setName("6");
 
             this.dropPlus = false;
         }
-        
+
 
         if(this.invenPlus2) {
             console.log('inven2')
 
-            if (stage<4){//퀘스트 다 완료상태. 아이템 추가할 필요가 없음.
-                codepiece_string_arr[codepiece_string_arr.length] = 'while';
+            if (gameState.stage<4){//퀘스트 다 완료상태. 아이템 추가할 필요가 없음.
+                addCodePiece('while');
 
                 this.code_piece.add_new_stage_codepiece(this);
             }
-            
+
             this.invenPlus2 = undefined;
         }
 
         if(this.dropPlus2){ //드랍존 추가
-            this.dropzone1_x = 810;// 드랍존 x좌표 (플레이어 따라 이동하는데 필요)
-            this.dropzone2_x = 940;
-            this.dropzone3_x = 1010;
-            this.dropzone4_x = 840;
-            this.dropzone5_x = 940;
-            this.dropzone6_x = 810;
- 
-            this.draganddrop_1 = new DragAndDrop(this, this.dropzone1_x, 200, 80, 25).setRectangleDropZone(80, 25).setName("1");
-            this.draganddrop_2 = new DragAndDrop(this, this.dropzone2_x, 200, 30, 25).setRectangleDropZone(80, 25).setName("2");
-            this.draganddrop_3 = new DragAndDrop(this, this.dropzone3_x, 200, 100, 25).setRectangleDropZone(80, 25).setName("3");
-            this.draganddrop_4 = new DragAndDrop(this, this.dropzone4_x, 230, 80, 25).setRectangleDropZone(80, 25).setName("4");
-            this.draganddrop_5 = new DragAndDrop(this, this.dropzone5_x, 230, 80, 25).setRectangleDropZone(80, 25).setName("5");
-            this.draganddrop_6 = new DragAndDrop(this, this.dropzone6_x, 290, 80, 25).setRectangleDropZone(80, 25).setName("6");
+            this.dropZoneOffsets = [810, 940, 1010, 840, 940, 810];
+
+            this.dragAndDropZones[0] = new DragAndDrop(this, this.dropZoneOffsets[0], 200, 80, 25).setRectangleDropZone(80, 25).setName("1");
+            this.dragAndDropZones[1] = new DragAndDrop(this, this.dropZoneOffsets[1], 200, 30, 25).setRectangleDropZone(80, 25).setName("2");
+            this.dragAndDropZones[2] = new DragAndDrop(this, this.dropZoneOffsets[2], 200, 100, 25).setRectangleDropZone(80, 25).setName("3");
+            this.dragAndDropZones[3] = new DragAndDrop(this, this.dropZoneOffsets[3], 230, 80, 25).setRectangleDropZone(80, 25).setName("4");
+            this.dragAndDropZones[4] = new DragAndDrop(this, this.dropZoneOffsets[4], 230, 80, 25).setRectangleDropZone(80, 25).setName("5");
+            this.dragAndDropZones[5] = new DragAndDrop(this, this.dropZoneOffsets[5], 290, 80, 25).setRectangleDropZone(80, 25).setName("6");
 
             this.dropPlus2 = false;
         }
 
-        if(this.draganddrop_1!=undefined) this.draganddrop_1.update(this);
-        if(this.draganddrop_2!=undefined) this.draganddrop_2.update(this);
-        if(this.draganddrop_3!=undefined) this.draganddrop_3.update(this);
-        if(this.draganddrop_4!=undefined) this.draganddrop_4.update(this);
-        if(this.draganddrop_5!=undefined) this.draganddrop_5.update(this);
-        if(this.draganddrop_6!=undefined) this.draganddrop_6.update(this);
+        for (let i = 0; i < this.dragAndDropZones.length; i++) {
+            if (this.dragAndDropZones[i]) this.dragAndDropZones[i].update(this);
+        }
 
         /** 코드 컴파일 이후 말풍선 사라지게 할때 x키 입력이 마우스 클릭과 동일 역할하도록**/
         //이렇게 하면 바로 대사 안뜨고 공백의 텍스트박스가 한번 뜨기는 함. -
@@ -907,9 +866,9 @@ export default class SecondStage extends Phaser.Scene {
                // this.mission1 = undefined;
                 //this.mission2 = true;
                 this.code_on1 = undefined;
-                if (stage==2){
+                if (gameState.stage==2){
                     this.stage2_3_1(); //날이 덥다고? 조금만 기다리게
-                  //  this.mission2 = true; //이때만 바로 미션2로, 
+                  //  this.mission2 = true; //이때만 바로 미션2로,
                   //  this.code_on2 = true;
                     //반복퀘스트에선 유치원생을 눌러야 미션2로 넘어갈수 잇음.
                 }
@@ -927,7 +886,7 @@ export default class SecondStage extends Phaser.Scene {
                 //this.mission2 = undefined;
                 this.code_on2 = undefined;
                 
-                if (stage==3){
+                if (gameState.stage==3){
                     this.stage2_10();
                 }
                 else { //반복퀘스트에서 완료한 경우
@@ -983,7 +942,7 @@ export default class SecondStage extends Phaser.Scene {
         inZone2_2 = false;
 
         //모든 퀘스트 완료후,  할아버지한테 퀘스트 다시(무한 반복) => 할아버지한테 말걸면, 코드창 나옴. 
-        if(this.player.player.x<700&&this.player.player.x>500&&stage>=4&&this.isdownX){
+        if(this.player.player.x<700&&this.player.player.x>500&&gameState.stage>=4&&this.isdownX){
             this.pressX_quest1.setVisible(true);
             this.pressX_quest1.x = this.player.player.x-50;
             this.pressX_quest1.y = this.player.player.y-100;
@@ -997,7 +956,7 @@ export default class SecondStage extends Phaser.Scene {
         else this.pressX_quest1.setVisible(false);
 
         //모든 퀘스트 완료후,  유치원생한테 퀘스트 다시(무한 반복) => 유치원생한테 말걸면, 코드창 나옴. 
-        if(this.player.player.x<1450&&this.player.player.x>1300&&stage>=4&&this.isdownX){
+        if(this.player.player.x<1450&&this.player.player.x>1300&&gameState.stage>=4&&this.isdownX){
             this.pressX_quest2.setVisible(true);
             this.pressX_quest2.x = this.player.player.x-50;
             this.pressX_quest2.y = this.player.player.y-100;
@@ -1037,7 +996,7 @@ export default class SecondStage extends Phaser.Scene {
         else this.cantGoFarther = true;
         
 
-        if(1300 <= this.player.player.x && this.player.player.x <= 1350&&stage==3) {
+        if(1300 <= this.player.player.x && this.player.player.x <= 1350&&gameState.stage==3) {
             if(this.firstTalk) {
                 this.playerPaused = true;
                 this.firstTalk = undefined;
@@ -1138,12 +1097,12 @@ export default class SecondStage extends Phaser.Scene {
             this.invenIn=false;
             this.inventory.inventoryBody.y = 600;
 
-            playerX = this.player.player.x;
-            this.textBox = scene.add.image(playerX-70,270,'bubble').setOrigin(0,0);
+            gameState.playerX = this.player.player.x;
+            this.textBox = scene.add.image(gameState.playerX-70,270,'bubble').setOrigin(0,0);
             this.script = scene.add.text(this.textBox.x + 70, this.textBox.y +30, msg, {
             fontFamily: 'Arial Black',
             fontSize: '15px',
-            color: '#000000', //글자색 
+            color: '#000000', //글자색
             wordWrap: { width: 100, height:60, useAdvancedWrap: true },
             boundsAlignH: "center",
             boundsAlignV: "middle"
@@ -1594,22 +1553,20 @@ export default class SecondStage extends Phaser.Scene {
     }
  
     reset_before_mission() {
-        this.draganddrop_1.reset_before_mission(this);
-        this.draganddrop_2.reset_before_mission(this);
-        this.draganddrop_3.reset_before_mission(this);
-        this.draganddrop_4.reset_before_mission(this);
-        this.draganddrop_5.reset_before_mission(this);
-        this.draganddrop_6.reset_before_mission(this);
+        for (let i = 0; i < this.dragAndDropZones.length; i++) {
+            if (this.dragAndDropZones[i]) this.dragAndDropZones[i].reset_before_mission(this);
+        }
         for (var i = 0; i < this.tag_in_dropzone.length; i++) {
             this.tag_in_dropzone[i].destroy();
         }
         this.tag_in_dropzone = [];
-        this.draganddrop_1 = undefined;
-        this.draganddrop_2 = undefined;
-        this.draganddrop_3 = undefined;
-        this.draganddrop_4 = undefined;
-        this.draganddrop_5 = undefined;
-        this.draganddrop_6 = undefined;
+        this.dragAndDropZones = [];
+        this.drop_state_1 = 0;
+        this.drop_state_2 = 0;
+        this.drop_state_3 = 0;
+        this.drop_state_4 = 0;
+        this.drop_state_5 = 0;
+        this.drop_state_6 = 0;
     }
     clearEvent1(){
         this.stage_clear.x=this.worldView.x+1100;

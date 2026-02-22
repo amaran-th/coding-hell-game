@@ -3,11 +3,14 @@ import Inventory from "../Inventory.js";
 import Dialog from "../Dialog.js";
 import Command from "../Command.js";
 import DragAndDrop from "../DragAndDrop.js";
+import BaseStage from "../BaseStage.js";
+import StageManager from "../StageManager.js";
+import { gameState } from "../gameState.js";
 
 var inZone5_1;
 var inZone5_2;
 
-export default class FifthStage extends Phaser.Scene {   
+export default class FifthStage extends BaseStage {
     constructor(){ 
         super("fifth_stage"); //identifier for the scene
     }
@@ -20,7 +23,7 @@ export default class FifthStage extends Phaser.Scene {
     }
     
     create () {
-        this.isstage = new Stage(this);
+        this.isstage = new StageManager(this);
         this.inventory = new Inventory(this);
         this.dialog = new Dialog(this);
         
@@ -236,7 +239,7 @@ export default class FifthStage extends Phaser.Scene {
         this.cameras.main.fadeIn(1000,0,0,0);
         /** 초반 대사 **/
 
-        if (stage==8){//처음
+        if (gameState.stage==8){//처음
             this.player.playerPaused = true; //대사가 다 나오면 플레이어가 다시 움직이도록
             this.stage5_1();
 
@@ -252,7 +255,7 @@ export default class FifthStage extends Phaser.Scene {
             this.cantalking2=false;//어그로 이벤트 안봐서, 아직 대화 못함.
 
 
-        }else if(stage==9){//회원증 발급받음.
+        }else if(gameState.stage==9){//회원증 발급받음.
             this.time.delayedCall( 1000, () => {
                 this.function=5;
             }, [] , this);
@@ -328,7 +331,7 @@ export default class FifthStage extends Phaser.Scene {
         this.function2=0;
         
         //맵 이동을 위한 스테이지 번호 변수
-        stagenum = 5;
+        gameState.stagenum = 5;
         
         //사서1과의 초기 이벤트를 봤는지 여부
         //this.firsttalked=false;
@@ -698,14 +701,14 @@ export default class FifthStage extends Phaser.Scene {
 
         //학생과의 대면 이벤트를 보고 math 문제가 해결되지 않은 동안 코드가 활성화되게
         if(this.code_on){
-            this.contenttext = 
-            "#include <stdio.h>\n" +            
-            this.code_zone_1 +this.code_zone_2+"\n" +
+            this.contenttext =
+            "#include <stdio.h>\n" +
+            this.codeZones[0] +this.codeZones[1]+"\n" +
             "int main(){\n" +
-            "   " + "printf" + "(\"ㅠ=%.2f\\n\"," + this.code_zone_3 + ");\n"+
-            "   " + "printf" + "(\"√64=%.2f\\n\","+ this.code_zone_4 + "(64));\n"+
-            "   " + "printf" + "(\"sin(45°)=%.2f\\n\","+ this.code_zone_5 + "(" + this.code_zone_6 + "/4));\n"+
-            "   " + "printf" + "(\"cos(60°)=%.2f\","+ this.code_zone_7 + "(" + this.code_zone_8 + "/3));\n"+
+            "   " + "printf" + "(\"ㅠ=%.2f\\n\"," + this.codeZones[2] + ");\n"+
+            "   " + "printf" + "(\"√64=%.2f\\n\","+ this.codeZones[3] + "(64));\n"+
+            "   " + "printf" + "(\"sin(45°)=%.2f\\n\","+ this.codeZones[4] + "(" + this.codeZones[5] + "/4));\n"+
+            "   " + "printf" + "(\"cos(60°)=%.2f\","+ this.codeZones[6] + "(" + this.codeZones[7] + "/3));\n"+
             "}"
 
             // Second_stage의 앱에 들어가는 코드
@@ -726,37 +729,23 @@ export default class FifthStage extends Phaser.Scene {
 
         if(this.dropPlus) {
 
-            this.dropzon_su = 8; // draganddrop.js안에 코드조각 같은거 한 개만 생성하게 하는데 필요
+            this.dropZoneOffsets = [815, 950, 970, 985, 880, 970, 880, 970];
 
-            this.dropzone1_x = 815; // 드랍존 x좌표 (플레이어 따라 이동하는데 필요)
-            this.dropzone2_x = 950;
-            this.dropzone3_x = 970;
-            this.dropzone4_x = 985;
-            this.dropzone5_x = 880;
-            this.dropzone6_x = 970;
-            this.dropzone7_x = 880;
-            this.dropzone8_x = 970;
+            this.dragAndDropZones[0] = new DragAndDrop(this, this.dropZoneOffsets[0], 115, 130, 25).setRectangleDropZone(80, 25).setName("1");
+            this.dragAndDropZones[1] = new DragAndDrop(this, this.dropZoneOffsets[1], 115, 130, 25).setRectangleDropZone(80, 25).setName("2");
+            this.dragAndDropZones[2] = new DragAndDrop(this, this.dropZoneOffsets[2], 175, 80, 25).setRectangleDropZone(80, 25).setName("3");
+            this.dragAndDropZones[3] = new DragAndDrop(this, this.dropZoneOffsets[3], 200, 80, 25).setRectangleDropZone(80, 25).setName("4");
+            this.dragAndDropZones[4] = new DragAndDrop(this, this.dropZoneOffsets[4], 257, 80, 25).setRectangleDropZone(80, 25).setName("5");
+            this.dragAndDropZones[5] = new DragAndDrop(this, this.dropZoneOffsets[5], 257, 80, 25).setRectangleDropZone(80, 25).setName("6");
+            this.dragAndDropZones[6] = new DragAndDrop(this, this.dropZoneOffsets[6], 312, 80, 25).setRectangleDropZone(80, 25).setName("7");
+            this.dragAndDropZones[7] = new DragAndDrop(this, this.dropZoneOffsets[7], 312, 80, 25).setRectangleDropZone(80, 25).setName("8");
 
-            this.draganddrop_1 = new DragAndDrop(this, this.dropzone1_x, 115, 130, 25).setRectangleDropZone(80, 25).setName("1");
-            this.draganddrop_2 = new DragAndDrop(this, this.dropzone2_x, 115, 130, 25).setRectangleDropZone(80, 25).setName("2");
-            this.draganddrop_3 = new DragAndDrop(this, this.dropzone3_x, 175, 80, 25).setRectangleDropZone(80, 25).setName("3");
-            this.draganddrop_4 = new DragAndDrop(this, this.dropzone4_x, 200, 80, 25).setRectangleDropZone(80, 25).setName("4");
-            this.draganddrop_5 = new DragAndDrop(this, this.dropzone5_x, 257, 80, 25).setRectangleDropZone(80, 25).setName("5");
-            this.draganddrop_6 = new DragAndDrop(this, this.dropzone6_x, 257, 80, 25).setRectangleDropZone(80, 25).setName("6");
-            this.draganddrop_7 = new DragAndDrop(this, this.dropzone7_x, 312, 80, 25).setRectangleDropZone(80, 25).setName("7");
-            this.draganddrop_8 = new DragAndDrop(this, this.dropzone8_x, 312, 80, 25).setRectangleDropZone(80, 25).setName("8");
-            
             this.dropPlus = false;
         }
 
-        if(this.draganddrop_1!=undefined) this.draganddrop_1.update(this);
-        if(this.draganddrop_2!=undefined) this.draganddrop_2.update(this);
-        if(this.draganddrop_3!=undefined) this.draganddrop_3.update(this);
-        if(this.draganddrop_4!=undefined) this.draganddrop_4.update(this);
-        if(this.draganddrop_5!=undefined) this.draganddrop_5.update(this);
-        if(this.draganddrop_6!=undefined) this.draganddrop_6.update(this);
-        if(this.draganddrop_7!=undefined) this.draganddrop_7.update(this);
-        if(this.draganddrop_8!=undefined) this.draganddrop_8.update(this);
+        for (let i = 0; i < this.dragAndDropZones.length; i++) {
+            if (this.dragAndDropZones[i]) this.dragAndDropZones[i].update(this);
+        }
 
         if(this.codeComplied) { 
             console.log('컴파일 사라지는 용의 x키');
@@ -766,7 +755,7 @@ export default class FifthStage extends Phaser.Scene {
                 this.textBox.setVisible(false);
                 this.script.setVisible(false);
                 
-                if(this.player.player.x>700&&this.player.player.x<1600&&stage==9){
+                if(this.player.player.x>700&&this.player.player.x<1600&&gameState.stage==9){
                     this.function2=5;//처음 학생 퀘 성공
                 }else if(this.player.player.x>700&&this.player.player.x<1600){
                     this.function2=8;
@@ -853,8 +842,8 @@ export default class FifthStage extends Phaser.Scene {
             this.invenIn=false;
             this.inventory.inventoryBody.y = 600;
 
-            playerX = this.player.player.x;
-            this.textBox = scene.add.image(playerX-70,270,'bubble').setOrigin(0,0);
+            gameState.playerX = this.player.player.x;
+            this.textBox = scene.add.image(gameState.playerX-70,270,'bubble').setOrigin(0,0);
             this.script = scene.add.text(this.textBox.x + 70, this.textBox.y +30, msg, {
             fontFamily: 'Arial Black',
             fontSize: '15px',
@@ -1458,26 +1447,10 @@ export default class FifthStage extends Phaser.Scene {
     }
 
     reset_before_mission() {
-        this.draganddrop_1.reset_before_mission(this);
-        this.draganddrop_2.reset_before_mission(this);
-        this.draganddrop_3.reset_before_mission(this);
-        this.draganddrop_4.reset_before_mission(this);
-        this.draganddrop_5.reset_before_mission(this);
-        this.draganddrop_6.reset_before_mission(this);
-        this.draganddrop_7.reset_before_mission(this);
-        this.draganddrop_8.reset_before_mission(this);
-      
-        
-        this.draganddrop_1 = undefined;
-        this.draganddrop_2 = undefined;
-        this.draganddrop_3 = undefined;
-        this.draganddrop_4 = undefined;
-        this.draganddrop_5 = undefined;
-        this.draganddrop_6 = undefined;
-        this.draganddrop_7 = undefined;
-        this.draganddrop_8 = undefined;
-        
-       
+        for (let i = 0; i < this.dragAndDropZones.length; i++) {
+            if (this.dragAndDropZones[i]) this.dragAndDropZones[i].reset_before_mission(this);
+        }
+        this.dragAndDropZones = [];
     }
 
     get_string_library_codepiece() {

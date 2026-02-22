@@ -3,10 +3,14 @@ import Inventory from "../Inventory.js";
 import Dialog from "../Dialog.js";
 import Command from "../Command.js";
 import DragAndDrop from "../DragAndDrop.js";
+import BaseStage from "../BaseStage.js";
+import StageManager from "../StageManager.js";
+import CodePiece from "../CodePiece.js";
+import { gameState, addCodePiece } from "../gameState.js";
 
 var inZone = false;
 
-export default class ThirdStage extends Phaser.Scene {   
+export default class ThirdStage extends BaseStage {
     constructor(){ 
         super("third_stage"); //identifier for the scene
     }
@@ -24,7 +28,7 @@ export default class ThirdStage extends Phaser.Scene {
     }
     
     create () {
-        this.isstage = new Stage(this);
+        this.isstage = new StageManager(this);
         this.inventory = new Inventory(this);
         this.dialog = new Dialog(this);
 
@@ -255,18 +259,18 @@ export default class ThirdStage extends Phaser.Scene {
         "}"
 */
 
-        stagenum = 3;
+        gameState.stagenum = 3;
 
         //초반 대사
         this.cameras.main.fadeIn(1000,0,0,0);
 
-        if (stage==4){ //빵집거리(stage=4)에서 집으로 들어온뒤, 바로 대사 뜸
+        if (gameState.stage==4){ //빵집거리(stage=4)에서 집으로 들어온뒤, 바로 대사 뜸
             //
             this.player.playerPaused = true; //대사가 다 나오면 플레이어가 다시 움직이도록
             this.stage3_1();//대화 끝나면 stage값 1증가 => stage5
 
         }
-        else if (stage == 5){//빵집 퀘스트 받음. 완료하면 stage 6됨.
+        else if (gameState.stage == 5){//빵집 퀘스트 받음. 완료하면 stage 6됨.
             this.player.playerPaused = true;
             this.stage3_2_1();//중간에 들어왔을때도 가능
         }
@@ -315,7 +319,7 @@ export default class ThirdStage extends Phaser.Scene {
                 "int main(){\n" +
                 "   int bread=1;\n" +
                 "   int i;\n"+
-                "   " + this.code_zone_1 + "(int i=0; i" + this.code_zone_2 + "24; i++){\n" +
+                "   " + this.codeZones[0] + "(int i=0; i" + this.codeZones[1] + "24; i++){\n" +
                 "      bread=bread+1;\n" +
                 "   }\n" +
                 "   printf(\"bread=%d\",bread);\n"+
@@ -389,7 +393,7 @@ export default class ThirdStage extends Phaser.Scene {
             if(this.keyX.isDown) {
                 this.pressX_2.destroy();
                 this.oven_open.setVisible(true);
-                if (stage == 5){
+                if (gameState.stage == 5){
                     this.oven_on = true;
                 }
                 
@@ -434,8 +438,8 @@ export default class ThirdStage extends Phaser.Scene {
 
         if(this.invenPlus) {
 
-            if (stage<6){//빵집 퀘 완료전에만 먹을 수 있게. 퀘스트 깬뒤엔 적용 X
-                codepiece_string_arr[codepiece_string_arr.length] = 'for';
+            if (gameState.stage<6){//빵집 퀘 완료전에만 먹을 수 있게. 퀘스트 깬뒤엔 적용 X
+                addCodePiece('for');
                 this.code_piece.add_new_stage_codepiece(this);
             }
             this.invenPlus = false;
@@ -443,17 +447,17 @@ export default class ThirdStage extends Phaser.Scene {
 
         if(this.dropPlus){
 
-            this.dropzone1_x = 805; // 드랍존 x좌표 (플레이어 따라 이동하는데 필요)
-            this.dropzone2_x = 980;
+            this.dropZoneOffsets = [805, 980];
 
-            this.draganddrop_1 = new DragAndDrop(this, this.dropzone1_x, 200, 80, 25).setRectangleDropZone(80, 25).setName("1");
-            this.draganddrop_2 = new DragAndDrop(this, this.dropzone2_x, 200, 80, 25).setRectangleDropZone(80, 25).setName("2");
-            
+            this.dragAndDropZones[0] = new DragAndDrop(this, this.dropZoneOffsets[0], 200, 80, 25).setRectangleDropZone(80, 25).setName("1");
+            this.dragAndDropZones[1] = new DragAndDrop(this, this.dropZoneOffsets[1], 200, 80, 25).setRectangleDropZone(80, 25).setName("2");
+
             this.dropPlus = false;
         }
 
-        if(this.draganddrop_1!=undefined) this.draganddrop_1.update(this);
-        if(this.draganddrop_2!=undefined) this.draganddrop_2.update(this);
+        for (let i = 0; i < this.dragAndDropZones.length; i++) {
+            if (this.dragAndDropZones[i]) this.dragAndDropZones[i].update(this);
+        }
 
 
         if(this.codeComplied) { 
@@ -485,7 +489,7 @@ export default class ThirdStage extends Phaser.Scene {
                     this.time.delayedCall(3000, function() {
                         this.exclamMark.setVisible(true);
                         this.exclamMark.play('exclam');
-                        if (stage==5){//처음 깬다면
+                        if (gameState.stage==5){//처음 깬다면
                             this.stage3_3();
                             
                         }
@@ -531,8 +535,8 @@ export default class ThirdStage extends Phaser.Scene {
             
         }
 
-        //모든 퀘스트 완료후,   퀘스트 다시(무한 반복) => 말걸면, 코드창 나옴. 
-        if(this.player.player.x<700&&this.player.player.x>500&&stage>=6&&this.isdownX){
+        //모든 퀘스트 완료후,   퀘스트 다시(무한 반복) => 말걸면, 코드창 나옴.
+        if(this.player.player.x<700&&this.player.player.x>500&&gameState.stage>=6&&this.isdownX){
             this.pressX_quest.setVisible(true);
             this.pressX_quest.x = this.player.player.x-50;
             this.pressX_quest.y = this.player.player.y-100;
@@ -769,12 +773,12 @@ export default class ThirdStage extends Phaser.Scene {
             this.invenIn=false;
             this.inventory.inventoryBody.y = 600;
 
-            playerX = this.player.player.x;
-            this.textBox = scene.add.image(playerX-70,270,'bubble').setOrigin(0,0);
+            gameState.playerX = this.player.player.x;
+            this.textBox = scene.add.image(gameState.playerX-70,270,'bubble').setOrigin(0,0);
             this.script = scene.add.text(this.textBox.x + 70, this.textBox.y +30, msg, {
             fontFamily: 'Arial Black',
             fontSize: '15px',
-            color: '#000000', //글자색 
+            color: '#000000', //글자색
             wordWrap: { width: 100, height:60, useAdvancedWrap: true },
             boundsAlignH: "center",
             boundsAlignV: "middle"
@@ -822,14 +826,10 @@ export default class ThirdStage extends Phaser.Scene {
     }
 
     reset_before_mission() {
-        this.draganddrop_1.reset_before_mission(this);
-        this.draganddrop_2.reset_before_mission(this);
-      
-        
-        this.draganddrop_1 = undefined;
-        this.draganddrop_2 = undefined;
-        
-       
+        for (let i = 0; i < this.dragAndDropZones.length; i++) {
+            if (this.dragAndDropZones[i]) this.dragAndDropZones[i].reset_before_mission(this);
+        }
+        this.dragAndDropZones = [];
     }
     clearEvent(){
         this.stage_clear.x=this.worldView.x+1100;

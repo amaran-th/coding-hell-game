@@ -3,13 +3,15 @@ import Inventory from "../Inventory.js";
 import Dialog from "../Dialog.js";
 import Command from "../Command.js";
 import DragAndDrop from "../DragAndDrop.js";
-import ThirdStage from "./ThirdStage.js";
+import BaseStage from "../BaseStage.js";
+import StageManager from "../StageManager.js";
+import { gameState } from "../gameState.js";
 
 var droppedText; //드랍된 텍스트 무엇인지 판별할때 gameobject._text 값 저장하는 용으로 쓰임
 var graphics; //퀴즈 넘어갈때마다 드랍존 지워야 해서 전역으로 뺐음
 var inZone4_1;
 
-export default class FourthStage extends Phaser.Scene {   
+export default class FourthStage extends BaseStage {
     constructor(){ 
         super("fourth_stage"); //identifier for the scene
     }
@@ -22,8 +24,7 @@ export default class FourthStage extends Phaser.Scene {
     }
     
     create () {
-        this.isstage = new Stage(this);
-        console.log(this.isstage.test);
+        this.isstage = new StageManager(this);
 
         this.msg="";
 
@@ -268,7 +269,7 @@ export default class FourthStage extends Phaser.Scene {
  
         
          /* 시작 대사 */
-         if(stage==6){//처음 들어왔을때
+         if(gameState.stage==6){//처음 들어왔을때
             this.cameras.main.fadeIn(1000,0,0,0);
             this.player.playerPaused = true;
             this.time.delayedCall(1000, () => {
@@ -289,7 +290,7 @@ export default class FourthStage extends Phaser.Scene {
             this.talk_num=0
 
          }
-         else if (stage==7){//악마 퀴즈 풀면, 관문은 연 상태. //이어하기를 대비해서 아이템 미리 넣어놔야함.
+         else if (gameState.stage==7){//악마 퀴즈 풀면, 관문은 연 상태. //이어하기를 대비해서 아이템 미리 넣어놔야함.
             this.tweens.add({
                 targets: [this.wall],
                 y:-400,
@@ -336,7 +337,7 @@ export default class FourthStage extends Phaser.Scene {
          
         
 
-        stagenum = 4;
+        gameState.stagenum = 4;
 
         this.cantalk=true;
         this.npcTalk = true; //npc랑 한번만 말하게 
@@ -434,12 +435,12 @@ export default class FourthStage extends Phaser.Scene {
                 "#include <stdio.h>\n" +
                 "int main(){\n" +
                 "   int password = 0;\n" +
-                "  "+ this.code_zone_1 +"(int i=10; i>0; i--) {\n" +
-                "      "+this.code_zone_2+" (i%2==1){\n" +
+                "  "+ this.codeZones[0] +"(int i=10; i>0; i--) {\n" +
+                "      "+this.codeZones[1]+" (i%2==1){\n" +
                 "          password += i;\n" +
                 "      }\n" +
                 "  }\n" +
-                "   printf(\"정답은 "+ this.code_zone_3 +"\",password);\n" +
+                "   printf(\"정답은 "+ this.codeZones[2] +"\",password);\n" +
                 "}"
 
             }else {
@@ -512,7 +513,7 @@ export default class FourthStage extends Phaser.Scene {
             this.time.delayedCall(1000,() => {
                 this.dragAndDrop.reset_before_mission(this);
                 this.unique_code_piece.reset_unique_codepiece_position(this); // 형식지정자 코드조각 원래 위치로 보내기
-                if(stage==6){//처음 퀘스트 완료
+                if(gameState.stage==6){//처음 퀘스트 완료
                     this.stage4_5()
                 }else this.stage4_10() //반복으로 퀘 완료
                
@@ -534,19 +535,16 @@ export default class FourthStage extends Phaser.Scene {
         if(this.unique_code_piece != undefined) this.unique_code_piece.update(this);
         if(this.mini_inventory!=undefined) this.mini_inven_update();
 
-        if(this.draganddrop!=undefined) this.draganddrop.update(this);
-        if(this.draganddrop_1!=undefined) this.draganddrop_1.update(this);
-        if(this.draganddrop_2!=undefined) this.draganddrop_2.update(this);
-        if(this.draganddrop_3!=undefined) this.draganddrop_3.update(this);
+        for (let i = 0; i < this.dragAndDropZones.length; i++) {
+            if (this.dragAndDropZones[i]) this.dragAndDropZones[i].update(this);
+        }
 
         if(this.dropPlus){
 
-            this.dropzone1_x = 814; // 드랍존 x좌표 (플레이어 따라 이동하는데 필요)
-            this.dropzone2_x = 835;
-            this.dropzone3_x = 885;
-            this.draganddrop_1 = new DragAndDrop(this, this.dropzone1_x, 175, 80, 25).setRectangleDropZone(80, 25).setName("1");
-            this.draganddrop_2 = new DragAndDrop(this, this.dropzone2_x, 205, 80, 25).setRectangleDropZone(80, 25).setName("2");
-            this.draganddrop_3 = new DragAndDrop(this, this.dropzone3_x, 315, 80, 25).setRectangleDropZone(80, 25).setName("3");
+            this.dropZoneOffsets = [814, 835, 885];
+            this.dragAndDropZones[0] = new DragAndDrop(this, this.dropZoneOffsets[0], 175, 80, 25).setRectangleDropZone(80, 25).setName("1");
+            this.dragAndDropZones[1] = new DragAndDrop(this, this.dropZoneOffsets[1], 205, 80, 25).setRectangleDropZone(80, 25).setName("2");
+            this.dragAndDropZones[2] = new DragAndDrop(this, this.dropZoneOffsets[2], 315, 80, 25).setRectangleDropZone(80, 25).setName("3");
 
             this.dropPlus = false;
         }
@@ -572,7 +570,7 @@ export default class FourthStage extends Phaser.Scene {
 */
 
         /* 아이템 얻기 */
-        if(this.player.player.x >=this.npc9.x -100 && this.npc9.x +100 >= this.player.player.x && stage == 6){
+        if(this.player.player.x >=this.npc9.x -100 && this.npc9.x +100 >= this.player.player.x && gameState.stage == 6){
             if(this.npcTalk) { //유황불에 태워버려요
                 this.npcTalk = undefined;
                 this.player.playerPaused = true;
@@ -637,7 +635,7 @@ export default class FourthStage extends Phaser.Scene {
                     //this.player.player.setFlipX(false);
                     //this.player.playerPaused = true;
                     //this.get_type_specifier();
-                    if(stage>=8){//도어락 퀘 완료후, 나갈 수 있음.
+                    if(gameState.stage>=8){//도어락 퀘 완료후, 나갈 수 있음.
                         this.scene.run('selection',{ msgArr: this.select_case0, num: this.select_case0.length, finAnswer: this.finAnswer });
                         
                        // this.scene.switch('fifth_stage'); 
@@ -663,17 +661,17 @@ export default class FourthStage extends Phaser.Scene {
             this.function=0;
         }
 
-        if(this.codeComplied) { 
+        if(this.codeComplied) {
             console.log('컴파일 사라지는 용의 x키');
             this.codeComplied = false;
 
             if(this.msg==this.correct_msg){//답은 맞음
                 this.textBox.setVisible(false);
                 this.script.setVisible(false);
-                
-                if(this.player.player.x>1300&&this.player.player.x<1700&&stage==7){//도어락 첫 성공
+
+                if(this.player.player.x>1300&&this.player.player.x<1700&&gameState.stage==7){//도어락 첫 성공
                     this.function=1;
-                }else if(this.player.player.x>1300&&this.player.player.x<1700 &&stage>=8){//도어락 무한반복 성공!
+                }else if(this.player.player.x>1300&&this.player.player.x<1700 &&gameState.stage>=8){//도어락 무한반복 성공!
                     this.function=3;
                 }else{//너무 멀리서 했을시
                     this.function=2;
@@ -1045,11 +1043,12 @@ export default class FourthStage extends Phaser.Scene {
             this.help_icon.setVisible(false);
 
             this.code_on = false;
-            this.draganddrop_1.reset_before_mission(this);//드랍존 지움.
-            this.draganddrop_2.reset_before_mission(this)
-            this.draganddrop_3.reset_before_mission(this)
+            for (let i = 0; i < this.dragAndDropZones.length; i++) {
+                if (this.dragAndDropZones[i]) this.dragAndDropZones[i].reset_before_mission(this);
+            }
+            this.dragAndDropZones = [];
 
-            /*** db에서 stage값을 1 증가시켜줌. 도어락 퀘 완료. ***/ 
+            /*** db에서 stage값을 1 증가시켜줌. 도어락 퀘 완료. ***/
             this.isstage.plus(this);
             this.clearEvent();
             
@@ -1084,11 +1083,11 @@ export default class FourthStage extends Phaser.Scene {
             this.help_icon.setVisible(false);
 
             this.code_on = false;
-            this.draganddrop_1.reset_before_mission(this);//드랍존 지움.
-            this.draganddrop_2.reset_before_mission(this)
-            this.draganddrop_3.reset_before_mission(this)
+            for (let i = 0; i < this.dragAndDropZones.length; i++) {
+                if (this.dragAndDropZones[i]) this.dragAndDropZones[i].reset_before_mission(this);
+            }
+            this.dragAndDropZones = [];
 
-          
             this.time.delayedCall(700,() => {
                 this.doorlock = true;
             },[],this);
@@ -1105,8 +1104,8 @@ export default class FourthStage extends Phaser.Scene {
             this.invenIn=false;
             this.inventory.inventoryBody.y = 600;
 
-            playerX = this.player.player.x;
-            this.textBox = scene.add.image(playerX-70,270,'bubble').setOrigin(0,0);
+            gameState.playerX = this.player.player.x;
+            this.textBox = scene.add.image(gameState.playerX-70,270,'bubble').setOrigin(0,0);
             this.script = scene.add.text(this.textBox.x + 70, this.textBox.y +30, msg, {
                 fontFamily: 'Arial Black',
                 fontSize: '15px',
