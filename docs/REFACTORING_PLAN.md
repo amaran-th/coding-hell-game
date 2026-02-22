@@ -528,10 +528,10 @@ class Dialog {
     [ ] 주석 코드 삭제
     [ ] README.md 갱신
 
-[ ] Phase 3 잔여 (UniqueCodePiece ES 모듈 전환)
-    [ ] client/src/UniqueCodepiece.js 생성 (public에서 이동)
-    [ ] index.html UniqueCodepiece.js 전역 태그 제거
-    [ ] globals.d.ts UniqueCodePiece 선언 제거
+[x] Phase 3 잔여 (UniqueCodePiece ES 모듈 전환)  ← 완료
+    [x] client/src/UniqueCodepiece.js 생성 (update() 배열 기반으로 재작성)
+    [x] index.html UniqueCodepiece.js 전역 태그 제거
+    [x] globals.d.ts UniqueCodePiece 선언 제거
 ```
 
 ---

@@ -20,29 +20,7 @@ export default class TestScene extends Phaser.Scene {
         
         this.load.tilemapTiledJSON("end_map", "./assets/ending_room.json");
 
-        /*
-        this.load.image("tiles", "./assets/images/map.png");
-
-        // FROM Player.js
-        this.load.spritesheet('player', './assets/images/heroin.png', {
-            frameWidth: 80,
-            frameHeight: 140
-        });
-
-        // 텍스트 박스에 사용하는 플러그인 rexUI preload 
-        this.load.scenePlugin({
-            key: 'rexuiplugin',
-            url: 'https://raw.githubusercontent.com/rexrainbow/phaser3-rex-notes/master/dist/rexuiplugin.min.js',
-            sceneKey: 'rexUI'
-        });
-        this.load.image('nextPage', 'https://raw.githubusercontent.com/rexrainbow/phaser3-rex-notes/master/assets/images/arrow-down-left.png');
         
-        // 순차진행에 필요한 플러그인
-        var url;
-        url = 'https://raw.githubusercontent.com/rexrainbow/phaser3-rex-notes/master/dist/rexsequenceplugin.min.js';
-        this.load.plugin('rexsequenceplugin', url, true);
-        */
-
         this.onTile = 1;
     }
     
@@ -243,19 +221,19 @@ export default class TestScene extends Phaser.Scene {
 
         if(!this.scene.isVisible('selection') && this.finAnswer.answer){ //selection 화면이 꺼졌다면
             switch(this.finAnswer.answer) {
-            case 1: console.log('1의 선택지로 대답 했을때');
+            case 1:
                 this.finAnswer.answer = 0;
                 this.player.playerPaused=false;
                 this.scene.sleep('bootGame')
-                this.scene.run('startGame'); 
+                this.scene.run('startGame');
                 return;
-            case 2: console.log('2의 선택지로 대답 했을때');
+            case 2:
                 this.finAnswer.answer = 0;
                 this.player.playerPaused=false;
                 this.time.delayedCall(500, () => {
                     this.inevent=false;
                 }, [], this);
-                return;  
+                return;
         }
     }
 
@@ -266,7 +244,6 @@ export default class TestScene extends Phaser.Scene {
             this.pressX.y = this.player.player.y-100;
             this.pressX.setVisible(true);
             if (this.keyX.isDown){
-                console.log("===[맵이동] stage6으로===");
                 this.inevent=true;
                 this.player.playerPaused=true;
                 this.select_trigger=true;
@@ -284,7 +261,6 @@ export default class TestScene extends Phaser.Scene {
         ]);
         this.playerCoord.x = this.worldView.x + 900;
         this.playerCoord.y = this.worldView.y + 10;
-
 
 
         //npc에게 말걸기
@@ -400,7 +376,6 @@ export default class TestScene extends Phaser.Scene {
             
     }
     select0(){    
-        console.log("endingroom_select0");
         var seq = this.plugins.get('rexsequenceplugin').add();
         this.dialog.loadTextbox(this);
         seq

@@ -9,7 +9,6 @@ var inZone1_1;
 var inZone1_2;
 export default class FirstStage extends BaseStage {   
     constructor(){ 
-        console.log('firststage');
         super("first_stage"); //identifier for the scene
     }
 
@@ -146,33 +145,7 @@ export default class FirstStage extends BaseStage {
         /** 플레이어 위치 확인용 **/
         //this.playerCoord = this.add.text(10, 10, '', { font: '16px Courier', fill: '#00ff00' });
 
-        /*** 미니맵버튼 활성화  //@@@@@@@@@@@
-        this.minimap_button = this.add.image(20,300,'map_button').setOrigin(0,0);
-        this.minimap_button.setInteractive();
-        this.minimap_button.on("pointerdown",function(){
-            // 휴대폰 킨 상태로 맵 이동했을때 휴대폰 꺼져있도록
-            this.commandbox.setVisible(false);
-            for(var i=0; i < this.apps.length; i++){
-                this.apps[i].setVisible(false);
-            }
-
-            scene.codeapp_onoff_state = 0; // 코드앱이 켜지고 꺼짐에 따라 드랍존도 생기고 없어지고 하기위한 상태변수
-                
-            code_on = false;
-            tutorial_on = false;
-            //text.setVisible(false);
-            code_text.setVisible(false);
-            this.compile_button.setVisible(false);
-            tutorial_text.setVisible(false);
-            this.back_button.setVisible(false);
-            state = 0;
-
-
-            this.scene.sleep('first_stage'); 
-            this.scene.run("minimap");
-        },this);
-***/
-        gameState.stagenum = 1;
+                gameState.stagenum = 1;
 
         /** 초반 대사 **/
         this.cameras.main.fadeIn(1000,0,0,0);
@@ -233,46 +206,14 @@ export default class FirstStage extends BaseStage {
         //stage num
         this.stage_text.x=this.worldView.x+1100;
                 
-         /* 플레이어 위치 알려줌
-         this.playerCoord.setText([
-            '플레이어 위치',
-            'x: ' + this.player.player.x,
-            'y: ' + this.player.player.y,
-        ]);
-        this.playerCoord.x = this.worldView.x + 900;
-        this.playerCoord.y = this.worldView.y + 10;
-*/
-        /** 아이템 획득하는 경우 **/
-        /*if (this.beforeItemGet && this.player.player.x < this.itemicon.x+54 && this.itemicon.x < this.player.player.x) {
-            this.beforeItemGet = false; //여기다가 해야 여러번 인식 안함
-            this.itemicon.setVisible(false);
-            this.itemget.setVisible(true);
-            this.itemText.setVisible(true);
-            this.tweens.add({
-                targets: [this.itemget, this.itemText],
-                alpha: 0,
-                duration: 2000,
-                ease: 'Linear',
-                repeat: 0,
-                onComplete: ()=>{this.invenPlus = true;}
-            }, this);
-        }
-
-        if(this.invenPlus) {
-            this.inventory.invenSave(this, 'if'); //인벤토리에 아이템 텍스트 추가
-            //this.inventory.invenSave(this, 'if');
-            //his.inventory.invenSave(this, 'else');
-            //this.intro2();
-            this.invenPlus = false;
-        }*/
-
+                 /** 아이템 획득하는 경우 **/
+        
         //퀴즈 해결 후 악마에게 말을 걸 때
         if(this.cantalk&&this.player.player.x<1100&&this.player.player.x>1000){
             this.talktext.setVisible(true);
             if(this.keyX.isDown&&this.talk_num==0) {
                 if(this.cantalk){
                     //devil에게 처음 말을 걸었을 때
-                    console.log('first talk with devil');
                     this.player.player.setFlipX(false);
                     this.cantalk=false;
                     this.function=1;
@@ -284,7 +225,6 @@ export default class FirstStage extends BaseStage {
             }else if(this.keyX.isDown&&this.talk_num==1){
                 //devil에게 말을 건 이후에 또 말을 걸 때
                 if(this.cantalk){
-                    console.log('second talk with devil');
                     this.player.player.setFlipX(false);
                     this.cantalk=false;
                     this.function=4;
@@ -295,7 +235,6 @@ export default class FirstStage extends BaseStage {
             }
             else if (this.keyX.isDown&&this.talk_num==2){ //퀴즈 한번더(계속 할 수 있음)
                 if(this.cantalk){
-                    console.log('퀴즈 한번더');
                     this.player.player.setFlipX(false);
                     this.cantalk=false;
                     this.function=5;
@@ -329,7 +268,6 @@ export default class FirstStage extends BaseStage {
             this.pressX_1.y = this.player.player.y-100;
             this.pressX_1.setVisible(true);
             if (this.keyX.isDown){
-                console.log("[맵이동] stage0 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('zero_stage'); 
             }
@@ -344,8 +282,6 @@ export default class FirstStage extends BaseStage {
             this.pressX_2.y = this.player.player.y-100;
             this.pressX_2.setVisible(true);
             if (this.keyX.isDown&&gameState.stage>1){ // 스테이지 클리어해야 나감.
-                console.log("===[맵이동] stage2 으로===");
-                console.log("[맵이동] stage2 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('second_stage');
             }else if(this.keyX.isDown&&gameState.stage<=1&&this.isdownX){ //스테이지 클리어 못하고 나가려할때
@@ -368,7 +304,6 @@ export default class FirstStage extends BaseStage {
     }
 
     stage1_1() {
-        console.log('불바다 대사');
         this.time.delayedCall( 1000, () => {  
             this.player.player.setVelocityY(-300)    //플레이어 프래임도 바꾸고 싶은데 안바뀌네..
 
@@ -432,7 +367,6 @@ export default class FirstStage extends BaseStage {
             duration: 500,
             ease: 'Power1', 
             repeat: 0,
-            onComplete: ()=>{console.log('done')}
         }, this);
         var seq = this.plugins.get('rexsequenceplugin').add();
         this.time.delayedCall( 2000, () => { 
@@ -462,7 +396,6 @@ export default class FirstStage extends BaseStage {
             this.devil.anims.stop();
             this.devil.setFrame(1);
             
-            console.log('대화 끝');
             this.click = this.add.text(500, 480, 'Click!', { font: '30px Courier', fill: '#ffffff', fontSize: '100px' })
             this.phoneLocked.once('pointerdown', function() {
                 this.scene.run('quiz');

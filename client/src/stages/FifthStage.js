@@ -166,15 +166,7 @@ export default class FifthStage extends BaseStage {
         /** 플레이어 위치 확인용 **/
         //this.playerCoord = this.add.text(10, 10, '', { font: '16px Courier', fill: '#00ff00' });
 
-        /*** 미니맵버튼 활성화/ //@@@@@@@@@@@
-        this.minimap_button = this.add.image(20,300,'map_button').setOrigin(0,0);
-        this.minimap_button.setInteractive();
-        this.minimap_button.on("pointerdown",function(){
-            this.scene.sleep('fifth_stage'); 
-            this.scene.run("minimap");
-        },this);
-        */
-
+        
         //플레이어 위 talktext 생성해두기(talk with librarian)
         this.talktext = this.add.text(500, 280, 'Press X to have a talk', {
             fontFamily: ' Courier',
@@ -302,13 +294,7 @@ export default class FifthStage extends BaseStage {
         /** 드래그앤드랍 **/
         //드래그앤드롭으로 zone에 있는 코드 받아오기 위한 변수.
         // 지금 컴파일 테스트를 못해봐서 일단 주석처리해놓고 확이해보고 제대로 되면 이부분 삭제예정
-        /*this.code_zone_1 = "           "; //11칸
-        this.code_zone_2 = "           ";
-        this.code_zone_3 = "           ";
-        this.code_zone_4 = "           ";
-        this.code_zone_5 = "           ";
-        this.code_zone_6 = "           ";*/
-        
+                
         // 클래스 여러번 호출해도 위에 추가한 코드조각만큼만 호출되게 하기 위한 상태 변수
         this.code_piece_add_state = 0;
         // 드랍여부 확인(새로운 씬에도 반영 하기 위해 씬에 변수 선언 함)
@@ -359,17 +345,7 @@ export default class FifthStage extends BaseStage {
         
         this.msg="";
         this.correct_msg="ㅠ=3.14\n√64=8.00\nsin(45°)=0.71\ncos(60°)=0.50"
-        /*window 
-        this.correct_msg = 
-            "#include <stdio.h>\n" +            
-            this.code_zone_1 +this.code_zone_2+"\n" +
-            "int main(){\n" +
-            "   " + "printf" + "(\"ㅠ=%.2f\\n\"," + this.code_zone_3 + ");\n"+
-            "   " + "printf" + "(\"√64=%.2f\\n\","+ this.code_zone_4 + "(64));\n"+
-            "   " + "printf" + "(\"sin(45°)=%.2f\\n\","+ this.code_zone_5 + "(" + this.code_zone_6 + "/4));\n"+
-            "   " + "printf" + "(\"cos(60°)=%.2f\","+ this.code_zone_7 + "(" + this.code_zone_8 + "/3));\n"+
-            "}"
-   */        
+                
         this.codeComplied = false; //컴파일 이후 말풍선이 출력됐는지 여부 => x키 눌러서 말풍선 없애는 용
         this.codeError=false    //컴파일 이후 말풍선이 출력됐는지 여부 => x키 눌러서 말풍선 없애는 용(error)
         
@@ -383,7 +359,6 @@ export default class FifthStage extends BaseStage {
     }
 
     update() {
-        //console.log(this.function);
 
 
         this.player.update();
@@ -437,44 +412,44 @@ export default class FifthStage extends BaseStage {
             if(this.library_state==0){
                 //case0의 선택지 선택시
                 switch(this.finAnswer.answer) {
-                case 1: console.log('1의 선택지로 대답 했을때(0->1)');
-                    this.library_state=1;
-                    this.change_library=1;
-                    this.present_library="<math.h>";
-                    this.finAnswer.answer = 0;
-                    this.function=7;
-                    return;
-                case 2: console.log('2의 선택지로 대답 했을때(0->2)');
-                    this.library_state=2;
-                    this.change_library=2;
-                    this.present_library="<string.h>";
-                    this.finAnswer.answer = 0;
-                    this.function=7;
-                    return;
-                case 3: console.log('3의 선택지로 대답 했을때(0->0)');
-                    this.change_library=3;
-                    this.finAnswer.answer = 0;
-                    this.function=7;
-                    return;
+                    case 1:
+                        this.library_state=1;
+                        this.change_library=1;
+                        this.present_library="<math.h>";
+                        this.finAnswer.answer = 0;
+                        this.function=7;
+                        return;
+                    case 2:
+                        this.library_state=2;
+                        this.change_library=2;
+                        this.present_library="<string.h>";
+                        this.finAnswer.answer = 0;
+                        this.function=7;
+                        return;
+                    case 3:
+                        this.change_library=3;
+                        this.finAnswer.answer = 0;
+                        this.function=7;
+                        return;
                 }
             }else if(this.library_state==1){
                 //case1의 선택지 선택시
                 switch(this.finAnswer.answer) {
-                    case 1: console.log('1의 선택지로 대답 했을때(1->0)');
+                    case 1:
                         this.library_state=0;
                         this.change_library=4;
                         this.present_library="없음";
                         this.finAnswer.answer = 0;
                         this.function=7;
                         return;
-                    case 2: console.log('2의 선택지로 대답 했을때(1->2)');
+                    case 2:
                         this.library_state=2;
                         this.change_library=5;
                         this.present_library="<string.h>";
                         this.finAnswer.answer = 0;
                         this.function=7;
                         return;
-                    case 3: console.log('3의 선택지로 대답 했을때(1->1)');
+                    case 3:
                         this.change_library=6;
                         this.finAnswer.answer = 0;
                         this.function=7;
@@ -483,21 +458,21 @@ export default class FifthStage extends BaseStage {
             }else if(this.library_state==2){
                 //case2의 선택지 선택시
                 switch(this.finAnswer.answer) {
-                    case 1: console.log('1의 선택지로 대답 했을때(2->0)');
+                    case 1:
                         this.library_state=0;
                         this.change_library=7;
                         this.present_library="없음";
                         this.finAnswer.answer = 0;
                         this.function=7;
                         return;
-                    case 2: console.log('2의 선택지로 대답 했을때(2->1)');
+                    case 2:
                         this.library_state=1;
                         this.change_library=8;
                         this.present_library="<math.h>";
                         this.finAnswer.answer = 0;
                         this.function=7;
                         return;
-                    case 3: console.log('3의 선택지로 대답 했을때(2->2)');
+                    case 3:
                         this.change_library=9;
                         this.finAnswer.answer = 0;
                         this.function=7;
@@ -507,16 +482,7 @@ export default class FifthStage extends BaseStage {
             
         }
             
-         /* 플레이어 위치 알려줌
-         this.playerCoord.setText([
-            '플레이어 위치',
-            'x: ' + this.player.player.x,
-            'y: ' + this.player.player.y,
-        ]);
-        this.playerCoord.x = this.worldView.x + 900;
-        this.playerCoord.y = this.worldView.y + 10;
-*/
-        if(!this.firsttalked && this.player.player.x >= 800) {
+                 if(!this.firsttalked && this.player.player.x >= 800) {
             if(this.cantGoFarther) {
                 this.cantGoFarther = false;
                 this.player.playerPaused = true;
@@ -546,7 +512,6 @@ export default class FifthStage extends BaseStage {
             if(this.keyX.isDown&&this.firsttalked==false) {
                 if(this.cantalking){
                     //사서에게 처음 말을 걸었을 때
-                    console.log('first talk with librarian');
                     this.player.player.setFlipX(false);
                     this.cantalking=false;
                     this.function=1;
@@ -555,7 +520,6 @@ export default class FifthStage extends BaseStage {
             }else if(this.keyX.isDown&&this.firsttalked){
                 //사서에게 말을 건 이후에 또 말을 걸 때
                 if(this.cantalking){
-                    console.log('talk with librarian');
                     this.player.player.setFlipX(false);
                     this.cantalking=false;
                     this.function=6;
@@ -589,7 +553,6 @@ export default class FifthStage extends BaseStage {
             if(this.keyX.isDown&&this.talk_num==0) {
                 if(this.cantalking2){
                     //학생에게 처음 말을 걸었을 때. 시험지 보여줌!!
-                    console.log('first talk with student');
                     
                     this.player.player.setFlipX(true);
                     this.cantalking2=false;
@@ -605,7 +568,6 @@ export default class FifthStage extends BaseStage {
             }else if(this.keyX.isDown&&this.talk_num==1){
                 if(this.cantalking2){
                     //학생에게 문제 해결 후에 말을 걸었을 때
-                    console.log('second talk with student');
                     this.talktext2.setVisible(false);
                     this.player.player.setFlipX(true);
                     this.cantalking2=false;
@@ -617,7 +579,6 @@ export default class FifthStage extends BaseStage {
             }else if(this.keyX.isDown&&this.talk_num==2){
                 if(this.cantalking2){
                     //학생 무한반복퀘 받음.
-                    console.log('third talk with student');
                     this.player.playerPaused = true;
                     this.cantalking2=false;
                     
@@ -749,7 +710,6 @@ export default class FifthStage extends BaseStage {
         }
 
         if(this.codeComplied) { 
-            console.log('컴파일 사라지는 용의 x키');
             this.codeComplied = false;
 
             if(this.msg==this.correct_msg){
@@ -771,7 +731,6 @@ export default class FifthStage extends BaseStage {
 
 
         if(this.codeError && this.keyX.isDown) { 
-            console.log('Error 사라지는 용의 x키');
             this.codeError = false;
 
             this.textBox.setVisible(false);
@@ -786,7 +745,6 @@ export default class FifthStage extends BaseStage {
                 this.stage5_12_2();
                 this.paper_on=0;
             }else if(this.paper_on==2){
-                console.log("paper_on=2");
                 this.paper_on=0;
                 this.tests_paper.setVisible(false);
                 this.player.playerPaused=false;
@@ -806,7 +764,6 @@ export default class FifthStage extends BaseStage {
             this.pressX_1.y = this.player.player.y-100;
             this.pressX_1.setVisible(true);
             if (this.keyX.isDown){
-                console.log("[맵이동] stage4 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('fourth_stage'); 
             }
@@ -820,7 +777,6 @@ export default class FifthStage extends BaseStage {
             this.pressX_2.y = this.player.player.y-100;
             this.pressX_2.setVisible(true);
             if (this.keyX.isDown){
-                console.log("[맵이동] stage6 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('sixth_stage'); 
             }
@@ -835,8 +791,6 @@ export default class FifthStage extends BaseStage {
     
     complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
         //complied를 호출하는 코드가 command의 constructure에 있음, constructure에서 scene으로 stage1을 받아왔었음. 그래서??? complied를 호출할때 인자로 scene을 넣어줬음.
-        //console.log(scene.out);
-        console.log("compiled");
         this.msg=msg;
         if(msg==scene.correct_msg){
             this.command.remove_phone(this);
@@ -933,17 +887,7 @@ export default class FifthStage extends BaseStage {
     }
 
     stage5_4(){
-   /*     var textBox = this.add.image(this.worldView.x+40,10,'textbox').setOrigin(0,0); 
-        var script = this.add.text(textBox.x + 200, textBox.y +50, '\''+username+'\'... 어디보자...', {
-            fontFamily: 'Arial', 
-            fill: '#000000',
-            fontSize: '30px', 
-            wordWrap: { width: 450, useAdvancedWrap: true }
-        }).setOrigin(0,0);
-
-        var playerFace = this.add.sprite(script.x + 600 ,script.y+50, 'face', 1);
-*/
-        //0.5초 뒤에 자동으로 대사창 사라지고 애니메이션 실행
+           //0.5초 뒤에 자동으로 대사창 사라지고 애니메이션 실행
         this.time.delayedCall( 500, () => { 
         //    textBox.setVisible(false);
         //    script.setVisible(false);
@@ -1019,7 +963,6 @@ export default class FifthStage extends BaseStage {
     //===============================================================================================================================
 
     stage5_7(){
-        console.log("stage5_7");
         this.membership_card.setAlpha(0);
         this.membership_card.y=600;
         this.membership_card.x=this.worldView.x+350;
@@ -1069,7 +1012,6 @@ export default class FifthStage extends BaseStage {
     }
 
     stage5_select0(){
-        console.log("stage5_select0");
         var seq = this.plugins.get('rexsequenceplugin').add();
         this.dialog.loadTextbox(this);
         seq
@@ -1081,7 +1023,6 @@ export default class FifthStage extends BaseStage {
     }
 
     stage5_select1(){
-        console.log("stage5_select1");
         var seq = this.plugins.get('rexsequenceplugin').add();
         this.dialog.loadTextbox(this);
         seq
@@ -1093,7 +1034,6 @@ export default class FifthStage extends BaseStage {
     }
 
     stage5_select2(){
-        console.log("stage5_select2");
         var seq = this.plugins.get('rexsequenceplugin').add();
         this.dialog.loadTextbox(this);
         seq
@@ -1132,7 +1072,6 @@ export default class FifthStage extends BaseStage {
         .load(this.dialog.stage5_8_1, this.dialog)
         .start();
         seq.on('complete', () => {
-            console.log("stage5_8");
             var textBox = this.add.image(this.worldView.x+40,10,'textbox').setOrigin(0,0); 
             var script = this.add.text(textBox.x + 200, textBox.y +50, this.dialog_text, {
                 fontFamily: 'Arial', 
@@ -1142,16 +1081,7 @@ export default class FifthStage extends BaseStage {
             }).setOrigin(0,0);
             var playerFace = this.add.sprite(script.x + 600 ,script.y+50, 'face', 4);
             
-            /*
-            this.input.once('pointerdown', function() {
-                console.log("click");
-                    textBox.setVisible(false);
-                    script.setVisible(false);
-                    playerFace.setVisible(false);
-                    this.function=8;       
-            }, this);
-            */
-
+            
             
             var onlyOnce = true;
             this.keyX.on('down', () => {
@@ -1169,7 +1099,6 @@ export default class FifthStage extends BaseStage {
     }
     
     stage5_9(){
-        console.log("stage5_9");
         this.tweens.add({
             targets: this.membership_card,
             y: 600, //위치 이동
@@ -1434,17 +1363,7 @@ export default class FifthStage extends BaseStage {
         
         this.unique_codepiece_x = 175;
         this.unique_codepiece_y = 130;
-        this.unique_code_piece = new UniqueCodePiece(this, this.unique_codepiece_x, this.unique_codepiece_y); // 현스테이지에서만 사용하는 형식지정자 코드조각 생성, 코드조각의 x좌표, 시작 y좌표를 인자로 넣어줌/* 스테이지 5 사서 대사 반복 해결되야 테스트 해볼 수 있을듯!
-        
-        if (this.unique_codepiece_string_arr.indexOf('M_PI') != -1) { // 코드조각 여러번 사용
-            this.unique_code_piece.unique_code_piece_for_repetition(this, 'M_PI', 175, 130 + this.unique_codepiece_string_arr.indexOf('M_PI')*30, 2);
-            /*this.unique_codepiece_string_arr = [];
-            this.unique_codepiece_string_arr[this.unique_codepiece_string_arr.length] =  'M_PI'; // 중복사용을 위해 추가해줌
-            this.unique_codepiece_for_repetition_x = 175; // 리턴 적용하기 위해서 x,y좌표 따로 빼줘서 변수 만들어 줘야 함s
-            this.unique_codepiece_for_repetition_y = 130 + this.unique_codepiece_string_arr.indexOf('M_PI')*30; // 중복허용할 코드조각 몇번 째 위치하는 지 받아서 y좌표 적용해줌
-            this.unique_code_piece_for_repetition = new UniqueCodePiece(this, this.unique_codepiece_for_repetition_x, this.unique_codepiece_for_repetition_y); */
-            //this.unique_code_piece_for_repetition = new UniqueCodePiece(this, this.unique_codepiece_for_repetition_x, this.unique_codepiece_for_repetition_y); 
-        }
+        this.unique_code_piece = new UniqueCodePiece(this, this.unique_codepiece_x, this.unique_codepiece_y); // 현스테이지에서만 사용하는 형식지정자 코드조각 생성, 코드조각의 x좌표, 시작 y좌표를 인자로 넣어줌
     }
 
     reset_before_mission() {

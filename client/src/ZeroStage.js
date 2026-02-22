@@ -158,7 +158,6 @@ export default class ZeroStage extends Phaser.Scene {
         }).setOrigin(0,0);
 
 
-
         //quest box 이미지 로드
         this.questbox = this.add.image(0,500,'quest_box').setOrigin(0,0);
 
@@ -290,7 +289,6 @@ export default class ZeroStage extends Phaser.Scene {
         this.app_code_text ="";
 
 
-
         //코드 실행 후 비교할 목표 텍스트
 
         this.correct_msg="아-마잌테스트";
@@ -323,7 +321,6 @@ export default class ZeroStage extends Phaser.Scene {
             addCodePiece('for');
         }
         this.code_piece.add_new_stage_codepiece(this);
-
 
 
         /* 스테이지 클리어 */
@@ -376,8 +373,6 @@ export default class ZeroStage extends Phaser.Scene {
         }
 
 
-
-
         /** 아이템 획득하는 경우 **/
         if (this.beforeItemGet && this.player.player.x < this.itemicon.x+54 && this.itemicon.x < this.player.player.x&&this.cangetItem) {
             this.player.playerPaused = true; //플레이어 얼려두기
@@ -420,7 +415,6 @@ export default class ZeroStage extends Phaser.Scene {
                 if(this.isdownX) {
                 this.isdownX=false;
                 this.player.playerPaused=true;   //플레이어 얼려두기
-                console.log('휴대폰 획득');
                 this.phone.setVisible(false);
                 this.myphone.setVisible(false);
                 this.getphone.destroy();    ////나중에 애니메이션까지 destroy 시키자
@@ -452,7 +446,6 @@ export default class ZeroStage extends Phaser.Scene {
         }
 
         if(this.codeError && this.keyX.isDown) {
-            console.log('Error 사라지는 용의 x키');
             this.codeError = false;
 
             this.textBox.setVisible(false);
@@ -470,13 +463,11 @@ export default class ZeroStage extends Phaser.Scene {
             this.pressX.y = this.player.player.y-100;
             this.pressX.setVisible(true);
             if (this.keyX.isDown&&gameState.stage>0&&this.player.playerPaused==false){
-                console.log("===[맵이동] stage1 으로===");
                 this.command.remove_phone(this);
                 this.scene.sleep('zero_stage')
                 this.scene.run('first_stage');
             }else if(this.keyX.isDown&&gameState.stage<=0&&this.player.playerPaused==false && this.isdownX2){
                 this.isdownX2=false;
-                console.log("아직은 나가지 말자.");
                 this.player.playerPaused = true; //플레이어 얼려두기
                 var seq = this.plugins.get('rexsequenceplugin').add();
                 this.dialog.loadTextbox(this);
@@ -484,7 +475,6 @@ export default class ZeroStage extends Phaser.Scene {
                 .load(this.dialog.intro_cannot_exit, this.dialog)
                 .start();
                 seq.on('complete', () => {
-                    console.log('끝');
                     this.player.playerPaused = false;
                     this.time.delayedCall( 1000, () => { this.isdownX2=true }, [] , this); //문 나가는 x키랑 다이얼로그 x키랑 안겹치도록
 
@@ -549,7 +539,6 @@ export default class ZeroStage extends Phaser.Scene {
     }
 
 
-
     intro4() {
 
         var seq = this.plugins.get('rexsequenceplugin').add();
@@ -590,12 +579,9 @@ export default class ZeroStage extends Phaser.Scene {
     }
 
     complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
-        console.log("compiled");
         if(msg==scene.correct_msg){
             this.codeComplied = true;
 
-            console.log("scene.out="+msg);
-            console.log("scene.correct_msg"+scene.correct_msg);
             this.bubble.setVisible(false);
             this.concern_text0.setVisible(false);
             this.concern_text.setVisible(false);

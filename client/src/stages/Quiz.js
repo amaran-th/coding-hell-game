@@ -18,7 +18,6 @@ export default class Quiz extends Phaser.Scene {
     }
 
     create(){
-        console.log('퀴즈 시작!');
         player_answer = [3,3,3,3];
         //this.inventory.fillRoundedRect(0, 50, 1094, 173, 20).strokeRoundedRect(0, 50, 1094, 173, 20);
         var screen = this.add.rectangle(150, 100, 10, 10, 0x36385c).setOrigin(0,0);
@@ -156,23 +155,13 @@ export default class Quiz extends Phaser.Scene {
             else{
             player_answer.splice(addIndex, 1); // index 2 부터 1개의 요소('c')를 제거
             player_answer.splice(addIndex, 0, Math.round((gameObject.y-250)/100+0.10));
-            console.log('결과 배열=', player_answer);
-            console.log((gameObject.y-250)/100);
-            /*
-            //배열에서 중복값 검출 (제일 앞쪽에 있는 비중복값만 남김 == 마지막에 들어온 수들)
-            const set = new Set(player_answer);
-            const uniqueArr = [...set];
-            player_answer = uniqueArr;
-            console.log('중복값 제거=', player_answer);
-            */
-            }
+                        }
         });
     }
 
     update(){
         if(!player_answer.includes(3)) {
             if(JSON.stringify(player_answer) == '[1,0,0,2]') {
-                console.log('맞는 답');
                 this.scene.stop('quiz');
             }
             else {

@@ -103,7 +103,6 @@ export default class SixthStage extends BaseStage {
         this.worldView = this.cameras.main.worldView;
 
 
-
         
         
         //맵이동
@@ -165,15 +164,7 @@ export default class SixthStage extends BaseStage {
         /** 플레이어 위치 확인용 **/
         //this.playerCoord = this.add.text(10, 10, '', { font: '16px Courier', fill: '#00ff00' });
 
-        /*** 미니맵버튼 활성화  //@@@@@@@@@@@
-        this.minimap_button = this.add.image(20,300,'map_button').setOrigin(0,0);
-        this.minimap_button.setInteractive();
-        this.minimap_button.on("pointerdown",function(){
-            this.scene.sleep('sixth_stage'); 
-            this.scene.run("minimap");
-        },this);
-***/
-
+        
         // 인벤창 팝업 여부를 나타내는 상태변수
         this.invenIn = false;
 
@@ -186,7 +177,6 @@ export default class SixthStage extends BaseStage {
 
         /** 초반 대사 **/
         this.cameras.main.fadeIn(1000,0,0,0);
-
 
 
         this.somethingup = false; //플래그변수
@@ -290,14 +280,7 @@ export default class SixthStage extends BaseStage {
 
 
                 /** 임시로 만들어둔 선택지 예시 **/
-/*
-        this.finAnswer = { //주소
-            answer: 0 //값
-        };
-        var msgArr= ['msg1aaaaaaaaaaaaaaaaaaaaaaaaaasdasdsadadas','msg2','mgs3']; //msgArr.length = 3
-        this.scene.run('selection',{ msgArr: msgArr, num: msgArr.length, finAnswer: this.finAnswer });
-        //정답(1 ~ maxnum)은 this.finAnswer.andswer에 들어감
-   */     
+     
         this.isdownX=false;
 
         if (gameState.stage==10){
@@ -316,21 +299,7 @@ export default class SixthStage extends BaseStage {
     }
 
     update() {
-        /*
-        if(!this.scene.isVisible('selection' && this.finAnswer.answer)){ //selection 화면이 꺼졌다면
-            switch(this.finAnswer.answer) {
-                case 1: console.log('1의 선택지로 대답 했을때');
-                    this.finAnswer.answer = 0;
-                    return;
-                case 2: console.log('2의 선택지로 대답 했을때');
-                    this.finAnswer.answer = 0;
-                    return;
-                case 3: console.log('3의 선택지로 대답 했을때');
-                    this.finAnswer.answer = 0;
-                    return;
-            }
-        }*/
-
+        
         this.player.update();
         this.inventory.update(this);
         this.command.update(this);
@@ -346,16 +315,7 @@ export default class SixthStage extends BaseStage {
         this.stage_text.x=this.worldView.x+1100;
                
          /* 플레이어 위치 알려줌*/
-         /*
-         this.playerCoord.setText([
-            '플레이어 위치',
-            'x: ' + this.player.player.x,
-            'y: ' + this.player.player.y,
-        ]);
-        this.playerCoord.x = this.worldView.x + 900;
-        this.playerCoord.y = this.worldView.y + 10;
-        */
-
+         
         //1/. 책 주변으로 갔을때 X누르면 머리위로 책 얻음!
         if( this.player.player.x > 600 && this.player.player.x < 730 && this.bookok == false && this.somethingup == false && gameState.stage == 10){
             this.pressX_getbook.x = this.player.player.x-50;
@@ -445,7 +405,6 @@ export default class SixthStage extends BaseStage {
             this.pressX_1.y = this.player.player.y-100;
             this.pressX_1.setVisible(true);
             if (this.keyX.isDown){
-                console.log("[맵이동] stage4 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('fifth_stage'); 
             }
@@ -456,7 +415,6 @@ export default class SixthStage extends BaseStage {
             this.pressX_2.y = this.player.player.y-100;
             this.pressX_2.setVisible(true);
             if (this.keyX.isDown&&gameState.stage>10){
-                console.log("[맵이동] Ending Room 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('bootGame');
             }else if(this.keyX.isDown&&gameState.stage<=10&&this.isdownX){ //스테이지 클리어 못하고 나가려할때

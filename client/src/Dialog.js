@@ -27,7 +27,6 @@ export default class Dialog extends Phaser.Events.EventEmitter {
 
       this.keyX.on('down', () => {
         this.complete();
-        console.log('asdf');
      }); //x키 입력 가능하게 함!!
   
   }
@@ -36,34 +35,7 @@ export default class Dialog extends Phaser.Events.EventEmitter {
 loadTextbox(scene) { //현재 장면을 가져와야함
     this.scene = scene;
 
-       /*
-    this.textBox = scene.add.textBox({
-        //x: 100, //위치
-        //y: 100,
-        anchor: 'centor',
-    
-        //background: scene.rexUI.add.roundRectangle(0, 0, 2, 2, 20, COLOR_PRIMARY)
-        //   .setStrokeStyle(2, COLOR_LIGHT),
-
-        background: CreateSpeechBubbleShape(scene, COLOR_PRIMARY, COLOR_LIGHT),
-    
-        text: getBBcodeText(scene, 100, 100, 55),
-    
-        action: scene.add.image(0, 0, 'nextPage').setTint(COLOR_LIGHT).setVisible(false),
-    
-        space: {
-            left: 10, //텍스트와 말풍선 사이의 간격
-            right: 10,
-            top: 10,
-            bottom: 10,
-            icon: 10, //아이콘과 텍스트 사이 간격
-            text: 10, //텍스트와 아이콘 사이 간격?
-        }
-    })
-    .setOrigin(0)
-    .layout();
-    */
-
+       
     this.textBox = scene.add.image(0,400,'textbox').setOrigin(0,0);
     this.script = scene.add.text(this.textBox.x + 200, this.textBox.y +50, '', {
         fontFamily: 'Arial', 
@@ -104,7 +76,6 @@ visible(visible) {
 }
   
   consoleOut(msg) {
-    console.log(msg)
   }
 
   place(x,y) {
@@ -127,16 +98,7 @@ visible(visible) {
   }
 
   waitClick() {
-    /*
-    this.scene.input.keyboard.on('keydown-' + 'X', () => {
-      if(this.click) {
-        this.click = false;
-        console.log('qasdf')
-        this.complete();
-      }
-    });
-    */
-
+    
       //this.scene.input.once('pointerup', this.complete, this);
       return this;  // return eventEmitter to pause the sequence
   }
@@ -155,7 +117,6 @@ visible(visible) {
   }
 
   placeAbovePlayer(y) {
-    //console.log('dialog에서 인식하는 말풍선 위치:', playerX, y);
     this.textBox.x = playerX-70;
     this.textBox.y = y;
     this.script.x = playerX-70 + 71.5;
@@ -2014,15 +1975,7 @@ class Dialog2 extends Phaser.Scene {
   }
 
   create() {
-      /* original code
-      var myCmds = new ActionKlass(this);
-      var seq = this.plugins.get('rexsequenceplugin').add();
-      seq
-          .load(cmds, myCmds)
-          .once('complete', myCmds.print.bind(myCmds, 'completed...'))
-          .start();
-      */
-
+      
   }
 
   update() {}

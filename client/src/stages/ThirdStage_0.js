@@ -148,14 +148,7 @@ export default class ThirdStage_0 extends Phaser.Scene {
         /** 플레이어 위치 확인용 **/
         //this.playerCoord = this.add.text(10, 10, '', { font: '16px Courier', fill: '#00ff00' });
 
-        /*** 미니맵버튼 활성화  //@@@@@@@@@@@
-        this.minimap_button = this.add.image(20,300,'map_button').setOrigin(0,0);
-        this.minimap_button.setInteractive();
-        this.minimap_button.on("pointerdown",function(){
-            this.scene.sleep('third_stage_0'); 
-            this.scene.run("minimap");
-        },this);***/
-
+        
         gameState.stagenum = 3.1;
 
         //처음 시작하면 .....
@@ -186,16 +179,7 @@ export default class ThirdStage_0 extends Phaser.Scene {
         this.stage_text.x=this.worldView.x+1100;
 
          /* 플레이어 위치 알려줌*/
-         /*
-         this.playerCoord.setText([
-            '플레이어 위치',
-            'x: ' + this.player.player.x,
-            'y: ' + this.player.player.y,
-        ]);
-        this.playerCoord.x = this.worldView.x + 900;
-        this.playerCoord.y = this.worldView.y + 10;
-*/
-       
+                
 
         //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
         //맵이동 (stage2) 로
@@ -206,7 +190,6 @@ export default class ThirdStage_0 extends Phaser.Scene {
             if (this.keyX.isDown){
                 //this.questbox.setVisible(false);
                 //this.quest_text.setVisible(false);
-                console.log("[맵이동] stage2 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('second_stage'); 
             }
@@ -220,7 +203,6 @@ export default class ThirdStage_0 extends Phaser.Scene {
             this.pressX_2.y = this.player.player.y-100;
             this.pressX_2.setVisible(true);
             if (this.keyX.isDown){
-                console.log("[맵이동] stage3 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('third_stage'); 
 
@@ -236,7 +218,6 @@ export default class ThirdStage_0 extends Phaser.Scene {
             this.pressX_3.setVisible(true);
 
             if (this.keyX.isDown&&gameState.stage>5){ //5보다 클시에만(퀘스트 못깼다면 stage = 5) 다음 스테이지로 이동.
-                console.log("[맵이동] stage4 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('fourth_stage');
             }else if(this.keyX.isDown&&gameState.stage<=5&&this.isdownX){ //스테이지 클리어 못하고 stage4 나가려할때

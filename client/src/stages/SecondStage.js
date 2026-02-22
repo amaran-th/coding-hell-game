@@ -28,7 +28,6 @@ export default class SecondStage extends BaseStage {
         this.inventory = new Inventory(this);
         this.dialog = new Dialog(this);
 
-        //this.input.keyboard.on('keydown-' + 'W', () => {console.log('qasdf')});
 
         /** x 키 입력 받기**/
         this.keyX = this.input.keyboard.addKey('X');
@@ -209,15 +208,7 @@ export default class SecondStage extends BaseStage {
         this.codeapp_onoff_state = 0; // 명령창 열리고 닫힘을 나타내는 상태 변수 (command, draganddrop에서 쓰임)
         this.command = new Command(this, map, "second_stage");
 
-        /** 휴대폰 킨 상태로 맵 이동했을때 휴대폰 꺼져있도록
-        this.command.commandbox.setVisible(false);
-        for(var i=0; i < this.command.apps.length; i++){
-            this.command.apps[i].setVisible(this.command.commandbox.visible);
-            console.log(this.command.apps[i].visible);
-        }
-        this.command.back_button.setVisible(this.command.commandbox.visible);
-**/
-        //quest box 이미지 로드
+                //quest box 이미지 로드
         this.questbox = this.add.image(this.worldView.x,500,'quest_box').setOrigin(0,0);
 
         //quest text1
@@ -280,20 +271,10 @@ export default class SecondStage extends BaseStage {
         },this);
 
 
-
         /** 플레이어 위치 확인용 **/
        // this.playerCoord = this.add.text(10, 10, '', { font: '16px Courier', fill: '#00ff00' });
 
-        /*
-        //미니맵버튼 활성화
-        this.minimap_button = this.add.image(20,300,'map_button').setOrigin(0,0);
-        this.minimap_button.setInteractive();
-        this.minimap_button.on("pointerdown",function(){
-            this.scene.sleep('second_stage'); 
-            this.scene.run("minimap");
-        },this);
-        */
-
+        
         // 인벤창 팝업 여부를 나타내는 상태변수
         this.invenIn = false;
         
@@ -474,27 +455,7 @@ export default class SecondStage extends BaseStage {
 
         //윈도우용
         
-      /*  this.correct_msg1="#include <stdio.h>\n" + 
-            "int main(){\n" +
-            "   "+"int "+this.code_zone_1+" = 45;\n" +
-            "   " + this.code_zone_2 + "(" + this.code_zone_3 + this.code_zone_4 + "30){\n" + //if(Temp>30)
-            "      " + this.code_zone_5 + "(\"더워요\");\n" +//printf("더워요");
-            "   " + "}else{\n" +
-            "      " + this.code_zone_6 + "(\"추워요\");\n" +
-            "  "+"}\n" +
-            "}";
-        this.correct_msg2=this.contenttext =
-            "#include <stdio.h>\n" +
-            "int main(){\n" +
-            "   "+"int water=0;\n"+
-            "   "+"int ground=100;\n"+
-            "   "+ this.code_zone_1+ "(water"+ this.code_zone_2 + this.code_zone_3 +  "){\n" +
-            "      " + this.code_zone_4 + " = " + this.code_zone_5 + " + 1;\n" +
-            "   }\n" +
-            "   " + this.code_zone_6 + "(\"water=%d\",water);\n"+
-            "}";
-*/
-
+      
 
         //미니맵에서 사용할 전역변수
         gameState.stagenum = 2;
@@ -570,8 +531,6 @@ export default class SecondStage extends BaseStage {
              }, [] , this); 
         }
 
-        //console.log('마우스 위치', this.input.mousePointer.x + this.worldView.x,' 땅 태그 위치:',this.text_ground.x  )
-
 
         if(this.input.mousePointer.y >= 500 && this.input.mousePointer.x + this.worldView.x <= 1500  && this.input.mousePointer.x + this.worldView.x >= this.worldView.x + 50 ) {
             if(this.pointerUnderGround){ //계속 불러와지면서 깜빡거리지 않도록
@@ -646,7 +605,6 @@ export default class SecondStage extends BaseStage {
         }
 
         if (this.reset_state) { // 리셋 버튼 눌러졌으면 태그조각 드랍존에서 없애고, 태그조각 배열 비워주기
-            //console.log("here");
             for (var i = 0; i < this.tag_in_dropzone.length; i++) {
                 this.tag_in_dropzone[i].destroy();
             }
@@ -733,56 +691,11 @@ export default class SecondStage extends BaseStage {
         }
 
 
-
-        /*
-        //실제로는 2가지에 나눠서 쨔아함! ( this.out ==  "더워요")
-        if (this.out == "1_#include <stdio.h>\nint main(){\n   {int temp = 45;} \n   if(temp>30){\n      printf(\"더워요\");\n   }\n   else{\n      printf(\"추워요\");\n   }\n}"){
-            console.log("===stage2 성공===");
-            this.out = "";
-            this.mission1 = undefined;
-            this.mission2 = true;
-            this.stage2_3_1();  
-        }
-        else if (isErr){
-            console.log("===stage2 실패===");
-            this.out = "";
-         
-            this.stage2_4_1(); 
-       
-        }
-
-        if (this.out ==             "1_#include <stdio.h>\n" +
-        "int main(){\n" +
-        "   "+ "while" +"( "+"water"+" <= " + "ground" + " ) {\n" +
-        "       " + "water" + " = " + "water" + " + 1;\n" +
-        "   }\n" +
-        "}"){
-            console.log("===stage2 성공===");
-            this.out = "";
-            this.mission2 = undefined;
-
-            this.stage2_10();
-        }
-        else if (isErr){
-            console.log("===stage2 실패===");
-            this.out = "";
-       
-        }
-        */
-
+        
 
         
                 
-        /* 플레이어 위치 알려줌
-        this.playerCoord.setText([
-            '플레이어 위치',
-            'x: ' + this.player.player.x,
-            'y: ' + this.player.player.y,
-        ]);
-        this.playerCoord.x = this.worldView.x + 900;
-        this.playerCoord.y = this.worldView.y + 10;
-*/
-        /** 아이템 획득하는 경우 **/
+                /** 아이템 획득하는 경우 **/
         if (this.beforeItemGet && this.player.player.x < this.itemicon.x+54 && this.itemicon.x < this.player.player.x) {
             this.beforeItemGet = false; //여기다가 해야 여러번 인식 안함
             this.itemicon.setVisible(false);
@@ -800,7 +713,6 @@ export default class SecondStage extends BaseStage {
 
         
         if(this.invenPlus) {
-            //console.log("here");
             if(gameState.stage<3){ //할버지 퀘스트 다 완료상태. 아이템 추가할 필요가 없음.
                 addCodePiece('if');
                 addCodePiece('<');
@@ -826,7 +738,6 @@ export default class SecondStage extends BaseStage {
 
 
         if(this.invenPlus2) {
-            console.log('inven2')
 
             if (gameState.stage<4){//퀘스트 다 완료상태. 아이템 추가할 필요가 없음.
                 addCodePiece('while');
@@ -860,7 +771,6 @@ export default class SecondStage extends BaseStage {
             this.codeComplied = false;
 
             if(this.msg==this.correct_msg1){
-                console.log("===stage2 성공===");
                 this.textBox.setVisible(false);
                 this.script.setVisible(false);
                // this.mission1 = undefined;
@@ -901,7 +811,6 @@ export default class SecondStage extends BaseStage {
         }
 
         if(this.codeError && this.keyX.isDown) { 
-            console.log('Error 사라지는 용의 x키');
             this.codeError = false;
 
             this.textBox.setVisible(false);
@@ -919,7 +828,6 @@ export default class SecondStage extends BaseStage {
             this.pressX_1.setVisible(true);
             if (this.keyX.isDown&&!this.code_on1&&!this.code_on2){ 
                 //퀘스트 진행중일때는 못나가게, 
-                console.log("[맵이동] stage1 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('first_stage'); 
             }
@@ -933,7 +841,6 @@ export default class SecondStage extends BaseStage {
             this.pressX_2.y = this.player.player.y-100;
             this.pressX_2.setVisible(true);
             if (this.keyX.isDown&&!this.code_on1&&!this.code_on2){
-                console.log("[맵이동] stage3_0 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('third_stage_0'); 
             }
@@ -1009,89 +916,12 @@ export default class SecondStage extends BaseStage {
        this.physics.world.setBounds(0, 0, 2200, 600);
        this.player.player.body.setCollideWorldBounds()
     }
-/*
-    complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
-        //complied를 호출하는 코드가 command의 constructure에 있음, constructure에서 scene으로 zero_stage을 받아왔었음. 그래서??? complied를 호출할때 인자로 scene을 넣어줬음.
-        var textBox = scene.add.image(0,400,'textbox').setOrigin(0,0); 
-        var script = scene.add.text(textBox.x + 200, textBox.y +50, msg, {
-        fontFamily: 'Arial', 
-         fill: '#000000',
-         fontSize: '30px', 
-         wordWrap: { width: 450, useAdvancedWrap: true }
-        }).setOrigin(0,0);
-
-        var playerFace = scene.add.sprite(script.x + 600 ,script.y+50, 'face', 0);
-
-        scene.input.once('pointerdown', function() {
-            textBox.setVisible(false);
-            script.setVisible(false);
-            playerFace.setVisible(false);
-
-            //scene.intro4();
-        }, this);
-    }   */
-    /*
-    complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
-        //complied를 호출하는 코드가 command의 constructure에 있음, constructure에서 scene으로 stage1을 받아왔었음. 그래서??? complied를 호출할때 인자로 scene을 넣어줬음.
-        //console.log(scene.out);
-        console.log("compiled");
-        if(msg==scene.out){
-            this.command.remove_phone(this);
-            this.invenIn=false;
-            this.inventory.inventoryBody.y = 600;
-
-            playerX = this.player.player.x;
-            this.textBox = scene.add.image(playerX-70,270,'bubble').setOrigin(0,0);
-            this.script = scene.add.text(this.textBox.x + 70, this.textBox.y +30, msg, {
-                fontFamily: 'Arial Black',
-                fontSize: '15px',
-                color: '#000000', //글자색 
-                wordWrap: { width: 100, height:60, useAdvancedWrap: true },
-                boundsAlignH: "center",
-                boundsAlignV: "middle"
-            }).setOrigin(0.5)
-            this.player.playerPaused=true;    //플레이어 얼려두기
-
-            //var playerFace = scene.add.sprite(script.x + 600 ,script.y+50, 'face', 0);
-        }else{
-            this.textBox = scene.add.image(this.worldView.x,400,'textbox').setOrigin(0,0); 
-            this.script = scene.add.text(this.textBox.x + 200, this.textBox.y +50, "(이게 답이 아닌 것 같아.)", {
-                fontFamily: 'Arial', 
-                fill: '#000000',
-                fontSize: '30px', 
-                wordWrap: { width: 450, useAdvancedWrap: true }
-            }).setOrigin(0,0);
-
-            this.playerFace = scene.add.sprite(this.script.x + 600 ,this.script.y+50, 'face', 0);
-        }
-        scene.input.once('pointerdown', function() {
-            if(msg==scene.out){
-                this.textBox.setVisible(false);
-                this.script.setVisible(false);
-                //playerFace.setVisible(false);
-                //this.stage2_3_1();
-                
-                
-            }else{
-                this.textBox.setVisible(false);
-                this.script.setVisible(false);
-                this.playerFace.setVisible(false);
-            }
-            
-        }, this);
     
-    }
-    */
-
     complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
         //complied를 호출하는 코드가 command의 constructure에 있음, constructure에서 scene으로 stage1을 받아왔었음. 그래서??? complied를 호출할때 인자로 scene을 넣어줬음.
-        //console.log(scene.out);
-        console.log("compiled");
         this.msg = msg;
 
         if(msg==scene.correct_msg1||msg==scene.correct_msg2||msg==scene.wrong_msg){
-            console.log("scene.out="+msg);
-            //console.log("scene.correct_msg"+scene.correct_msg);
 
             this.command.remove_phone(this);
             this.invenIn=false;
@@ -1225,7 +1055,6 @@ export default class SecondStage extends BaseStage {
         this.player.player.setFlipX(false);
         var seq = this.plugins.get('rexsequenceplugin').add();
         this.dialog.loadTextbox(this);
-        console.log('stage2_3_1');
 
         seq
         .load(this.dialog.stage2_3_1, this.dialog)

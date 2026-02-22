@@ -7,7 +7,6 @@ export default class Quiz2 extends Phaser.Scene {
     }
 
     create(){
-        console.log('퀴즈 2 시작');
     }
 
     update(){

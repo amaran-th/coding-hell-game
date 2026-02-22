@@ -8,7 +8,6 @@ export default class Select extends Phaser.Scene {
     }
     init(data)
     {
-        console.log('init', data);
 
         this.msg = data.msgArr;
         maxnum = data.num;
@@ -18,7 +17,6 @@ export default class Select extends Phaser.Scene {
 
     create() {
         for(var i =0; i< this.msg.length; i++) {
-            console.log(this.msg[i]);
         }
         this.selectList = []; 
         for(var i=0; i< maxnum; i++) {
@@ -38,7 +36,6 @@ export default class Select extends Phaser.Scene {
         this.keyX = this.input.keyboard.addKey('x');
 
         this.answer = 0; 
-        console.log('maxnum=',maxnum);
 
         this.upKey.on('down', function (event) { // 이 내부 함수에서는 밖에서 정의한 this.변수를 들고오지 못함
             beforeAnswer = answer;
@@ -47,14 +44,12 @@ export default class Select extends Phaser.Scene {
                 answer = maxnum -1;
             }
             else answer = answer - 1;
-            console.log('up:',answer);
           });
         this.downKey.on('down', function (event) { //이 up down이 마우스의 up down과 동일한 의미인가봄
             beforeAnswer = answer;
 
             if(answer == maxnum - 1) answer = 0;
             else answer = answer + 1;
-            console.log('down:',answer);
           });
         
     }

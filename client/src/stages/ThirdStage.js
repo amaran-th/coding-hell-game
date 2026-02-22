@@ -65,7 +65,6 @@ export default class ThirdStage extends BaseStage {
             mode: 'effect'
         })
         //.on('complete', function () {
-        //    console.log('complete');
         //})
 
         this.ovenShake = setInterval(() => this.oven.shake.shake(), 2000); //1초 간격으로 흔들리게 함
@@ -141,16 +140,7 @@ export default class ThirdStage extends BaseStage {
         /** 플레이어 위치 확인용 **/
         //this.playerCoord = this.add.text(10, 10, '', { font: '16px Courier', fill: '#00ff00' });
 
-        /*
-        // 미니맵버튼 활성화/ //@@@@@@@@@@@
-        this.minimap_button = this.add.image(20,300,'map_button').setOrigin(0,0);
-        this.minimap_button.setInteractive();
-        this.minimap_button.on("pointerdown",function(){
-            this.scene.sleep('third_stage'); 
-            this.scene.run("minimap");
-        },this);
-        */
-
+        
         // 인벤창 팝업 여부를 나타내는 상태변수
         this.invenIn = false;
 
@@ -248,17 +238,7 @@ export default class ThirdStage extends BaseStage {
 
         this.correct_msg="bread=25";
          
-   /*     this.correct_msg="#include <stdio.h>\n" + 
-        "int main(){\n" +
-        "   int bread=1;\n" +
-        "   int i;\n"+
-        "   " + this.code_zone_1 + "(int i=0; i" + this.code_zone_2 + "24; i++){\n" +
-        "      bread=bread+1;\n" +
-        "   }\n" +
-        "   printf(\"bread=%d\",bread);\n"+
-        "}"
-*/
-
+   
         gameState.stagenum = 3;
 
         //초반 대사
@@ -342,51 +322,15 @@ export default class ThirdStage extends BaseStage {
 
 
         //정답일시, 나중에 this.out == "25" 이케 바꿔야함.
-        /*
-         if (this.out == "#include <stdio.h>\nint main(){ \n   {int bread = 1;} \n   for(int i=0; i<100; i++){\n      {bread} = {bread} + 1 ; \n   }\n   printf(\"%d\", {bread} );\n}"){
-            console.log("===stage3 클리어!===");
-            this.bread.setVisible(true);
-
-            for(var i =0; i<=25; i++) {//나중에 25를 this.out (문자열 정수로 바꾸는 함수 사용) 으로 바꾸기
-                (x => {
-                    setTimeout(() => {
-                        console.log('빵');
-                        var bread = this.breadGroup.create(Phaser.Math.Between(this.player.player.x -100, this.player.player.x +100), 0, 'bread');
-                        bread.setFrictionX(1); //이거 마찰인데... 안 먹히는 듯ㅠㅠ
-                    },100*x) //이러면 1초 간격으로 실행됨
-                  })(i)
-            }
-            //this.full_bread_1.setVisible(true);
-            //this.full_bread_2.setVisible(true);
-            this.out = "";
-
-            //this.cameras.main.fadeIn(1000,0,0,0);
-            this.time.delayedCall(3000, function() {
-                this.exclamMark.setVisible(true);
-                this.exclamMark.play('exclam');
-                this.stage3_3();
-            }, [], this);
-        }
-        */
-
+        
         this.player.update();
         this.inventory.update(this);
         this.command.update(this);
         this.code_piece.update(this);
 
         
-         /* 플레이어 위치 알려줌
-         this.playerCoord.setText([
-            '플레이어 위치',
-            'x: ' + this.player.player.x,
-            'y: ' + this.player.player.y,
-        ]);
-        this.playerCoord.x = this.worldView.x + 900;
-        this.playerCoord.y = this.worldView.y + 10;
-*/
-        /** 오븐 근처에서 x키 누르면 오븐 열리게**/
+                 /** 오븐 근처에서 x키 누르면 오븐 열리게**/
         if(this.player.player.x <= this.oven.x + 100 && this.player.player.x >= this.oven.x) {
-            //console.log('오븐근처')
             this.pressX_2.setVisible(true);
             this.pressX_2.x = this.player.player.x-50;
             this.pressX_2.y = this.player.player.y-100;
@@ -463,7 +407,6 @@ export default class ThirdStage extends BaseStage {
         if(this.codeComplied) { 
             this.codeComplied = false;
                 if(this.msg==this.correct_msg){
-                    console.log("===stage3 클리어!===");
                     this.textBox.setVisible(false);
                     this.script.setVisible(false);
                     this.questbox.setVisible(false);
@@ -475,7 +418,6 @@ export default class ThirdStage extends BaseStage {
                     for(var i =0; i<=25; i++) {//나중에 25를 this.out (문자열 정수로 바꾸는 함수 사용) 으로 바꾸기
                         (x => {
                             setTimeout(() => {
-                                console.log('빵');
                                 var bread = this.breadGroup.create(Phaser.Math.Between(this.player.player.x -100, this.player.player.x +100), 0, 'bread');
                                 bread.setFrictionX(1); //이거 마찰인데... 안 먹히는 듯ㅠㅠ
                             },100*x) //이러면 1초 간격으로 실행됨
@@ -508,7 +450,6 @@ export default class ThirdStage extends BaseStage {
         }
 
         if(this.codeError && this.keyX.isDown) { 
-            console.log('Error 사라지는 용의 x키');
             this.codeError = false;
 
             this.textBox.setVisible(false);
@@ -528,7 +469,6 @@ export default class ThirdStage extends BaseStage {
         
         // 맵이동 (빵집에서 바깥으로)
         if (inZone && this.keyX.isDown && !this.code_on) {//퀘스트 진행중엔 못나오게
-            console.log("[맵이동] stage3_0 으로");
             this.command.remove_phone(this);
             this.scene.switch('third_stage_0'); 
             
@@ -669,105 +609,11 @@ export default class ThirdStage extends BaseStage {
     }
 
     
-    /*
-    complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
-        //complied를 호출하는 코드가 command의 constructure에 있음, constructure에서 scene으로 zero_stage을 받아왔었음. 그래서??? complied를 호출할때 인자로 scene을 넣어줬음.
-        var textBox = scene.add.image(0,400,'textbox').setOrigin(0,0); 
-        var script = scene.add.text(textBox.x + 200, textBox.y +50, msg, {
-        fontFamily: 'Arial', 
-         fill: '#000000',
-         fontSize: '30px', 
-         wordWrap: { width: 450, useAdvancedWrap: true }
-        }).setOrigin(0,0);
-
-        var playerFace = scene.add.sprite(script.x + 600 ,script.y+50, 'face', 0);
-  
-        scene.input.once('pointerdown', function() {
-            textBox.setVisible(false);
-            script.setVisible(false);
-            playerFace.setVisible(false);
-
-            //scene.intro4();
-        }, this);
-    } 
-    */  
-/*
-    complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
-        //complied를 호출하는 코드가 command의 constructure에 있음, constructure에서 scene으로 stage1을 받아왔었음. 그래서??? complied를 호출할때 인자로 scene을 넣어줬음.
-        //console.log(scene.out);
-        console.log("compiled");
-        if(msg==scene.out){
-            this.command.remove_phone(this);
-            this.invenIn=false;
-            this.inventory.inventoryBody.y = 600;
-
-            playerX = this.player.player.x;
-            this.textBox = scene.add.image(playerX-70,170,'bubble').setOrigin(0,0);
-            this.script = scene.add.text(this.textBox.x + 70, this.textBox.y +30, msg, {
-            fontFamily: 'Arial Black',
-            fontSize: '15px',
-            color: '#000000', //글자색 
-            wordWrap: { width: 100, height:60, useAdvancedWrap: true },
-            boundsAlignH: "center",
-            boundsAlignV: "middle"
-          }).setOrigin(0.5)
-          this.player.playerPaused=true;    //플레이어 얼려두기
-     
-          //var playerFace = scene.add.sprite(script.x + 600 ,script.y+50, 'face', 0);
-        }else{
-            this.textBox = scene.add.image(this.worldView.x+40,10,'textbox').setOrigin(0,0); 
-            this.script = scene.add.text(textBox.x + 200, textBox.y +50, "(이게 답이 아닌 것 같아.)", {
-                fontFamily: 'Arial', 
-                fill: '#000000',
-                fontSize: '30px', 
-                wordWrap: { width: 450, useAdvancedWrap: true }
-            }).setOrigin(0,0);
-
-            this.playerFace = scene.add.sprite(script.x + 600 ,script.y+50, 'face', 0);
-        }
-        scene.input.once('pointerdown', function() {
-            if(msg==scene.out){
-                this.textBox.setVisible(false);
-                this.script.setVisible(false);
-                //playerFace.setVisible(false);
-                
-            }else{
-                this.textBox.setVisible(false);
-                this.script.setVisible(false);
-                this.playerFace.setVisible(false);
-            }
-            
-        }, this);
-    
-    }
-
-    printerr(scene){
-        console.log("printerr");
-        var textBox = scene.add.image(this.worldView.x+40,10,'textbox').setOrigin(0,0); 
-            var script = scene.add.text(textBox.x + 200, textBox.y +50, "(코드에 문제가 있는 것 같아.)", {
-                fontFamily: 'Arial', 
-                fill: '#000000',
-                fontSize: '30px', 
-                wordWrap: { width: 450, useAdvancedWrap: true }
-            }).setOrigin(0,0);
-
-            var playerFace = scene.add.sprite(script.x + 600 ,script.y+50, 'face', 0);
-        
-        scene.input.once('pointerdown', function() {
-                textBox.setVisible(false);
-                script.setVisible(false);
-                playerFace.setVisible(false);
-        }, this);
-    }
-    */
+      
 
     complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
         //complied를 호출하는 코드가 command의 constructure에 있음, constructure에서 scene으로 stage1을 받아왔었음. 그래서??? complied를 호출할때 인자로 scene을 넣어줬음.
-        //console.log(scene.out);
-        console.log("compiled");
         if(msg==scene.correct_msg){
-            console.log("scene.out="+msg);
-            //console.log("scene.correct_msg"+scene.correct_msg);
 
             this.command.remove_phone(this);
             this.invenIn=false;

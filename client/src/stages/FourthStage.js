@@ -101,8 +101,6 @@ export default class FourthStage extends BaseStage {
         }).setOrigin(0,0);
 
 
-
-
         /*벽 이미지 만들기*/
 
         this.wall = this.physics.add.image(1150,0,'wall').setOrigin(0,0);
@@ -194,49 +192,13 @@ export default class FourthStage extends BaseStage {
         },this);
 
 
-        /** 플레이어 위치 확인용 **/
-        //this.playerCoord = this.add.text(10, 10, '', { font: '16px Courier', fill: '#00ff00' });
-        /**마우스 위치 확인용 **/
-        this.mouseCoord = this.add.text(10, 10, '', { font: '16px Courier', fill: '#00ff00' });
-
-
-        /*** 미니맵버튼 활성화  //@@@@@@@@@@@
-        this.minimap_button = this.add.image(20,300,'map_button').setOrigin(0,0);
-        this.minimap_button.setInteractive();
-        this.minimap_button.on("pointerdown",function(){
-            this.scene.sleep('fourth_stage'); 
-            this.scene.run("minimap");
-        },this);
-        ***/
-
-        //여기 코드 보자!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         this.dragAndDrop = new DragAndDrop(this, 0, 0, 0, 0);
 
-        
         // 인벤창 팝업 여부를 나타내는 상태변수
         this.invenIn = false;
-        
-        /** 인벤토리 만들기 **/     
-        this.inven = this.inventory.create(this);
-        this.code_piece = new CodePiece(this); // 코드조각 클래스 호출 (inven보다 뒤에 호출해야 inven 위에 올라감)
 
-        /** 드래그앤드랍 **/
-        //드래그앤드롭으로 zone에 있는 코드 받아오기 위한 변수.
-        // 지금 컴파일 테스트를 못해봐서 일단 주석처리해놓고 확이해보고 제대로 되면 이부분 삭제예정
-        /*this.code_zone_1 = "           "; //11칸
-        this.code_zone_2 = "           ";
-        this.code_zone_3 = "           ";
-        this.code_zone_4 = "           ";
-        this.code_zone_5 = "           ";
-        this.code_zone_6 = "           ";*/
-        
-        // 드랍여부 확인(새로운 씬에도 반영 하기 위해 씬에 변수 선언 함)
-        this.drop_state_1 = 0;
-        this.drop_state_2 = 0;
-        this.drop_state_3 = 0;
-        this.drop_state_4 = 0;
-        this.drop_state_5 = 0;
-        this.drop_state_6 = 0;
+        this.inven = this.inventory.create(this);
+        this.code_piece = new CodePiece(this);
 
          // 4_stage의 앱에 들어가는 코드
          this.app_code_text =
@@ -254,20 +216,7 @@ export default class FourthStage extends BaseStage {
          //코드 실행후 불러올 output값
          this.correct_msg="정답은 25";
 
-          /*window 
-          this.correct_msg=
-          "#include <stdio.h>\n" +
-                 "int main(){\n" +
-                 "   int password = 0;\n" +
-                 "  "+ this.code_zone_1 +"(int i=10; i>0; i--) {\n" +
-                 "      "+this.code_zone_2+" (i%2==1){\n" +
-                 "          password += i;\n" +
-                 "      }\n" +
-                 "  }\n" +
-                 "   printf(\"정답은 "+ this.code_zone_3 +"\",password);\n" +
-                 "}"
- */
- 
+           
         
          /* 시작 대사 */
          if(gameState.stage==6){//처음 들어왔을때
@@ -378,19 +327,16 @@ export default class FourthStage extends BaseStage {
 
         if(!this.scene.isVisible('selection') && this.finAnswer.answer){ //selection 화면이 꺼졌다면
             switch(this.finAnswer.answer) {
-            case 1: console.log('1의 선택지로 대답 했을때');
+            case 1:
                 this.finAnswer.answer = 0;
                 this.player.playerPaused=false;
-                this.scene.switch('fifth_stage'); 
-
+                this.scene.switch('fifth_stage');
                 this.doorlock = true;
                 return;
-            case 2: console.log('2의 선택지로 대답 했을때');//무한 반복퀘
+            case 2:
                 this.finAnswer.answer = 0;
                 this.stage4_7();
-        
-                
-                return;  
+                return;
         }
     }
 
@@ -413,10 +359,7 @@ export default class FourthStage extends BaseStage {
         this.stage_text.x=this.worldView.x+1100;
 
 
-        //console.log('droppedText:',droppedText);
-
         /** 현재 퀴즈따라서 컴파일 내용 바꿔주기 (퀴즈 틀리고 맞출때마다 플레이어 말풍선으로 컴파일 내용 뜨는 거 하고싶음)**/
-            //console.log('퀴즈바뀜');
 
             if (this.code_on){
                 // 4_stage의 앱에 들어가는 코드
@@ -550,33 +493,14 @@ export default class FourthStage extends BaseStage {
             this.dropPlus = false;
         }
                 
-           /* 플레이어 위치 알려줌
-         this.playerCoord.setText([
-            '플레이어 위치',
-            'x: ' + this.player.player.x,
-            'y: ' + this.player.player.y,
-        ]);
-        this.playerCoord.x = this.worldView.x + 900;
-        this.playerCoord.y = this.worldView.y + 10;
-*/
-
-         /*마우스 위치 알려줌 
-        this.mouseCoord.setText([
-            '마우스 위치',
-            'x:' + this.input.mousePointer.x + this.worldView.x,
-            'y:' + this.input.mousePointer.y,
-        ]);
-        this.mouseCoord.x = this.worldView.x + 900;
-        this.mouseCoord.y = this.worldView.y + 500;
-*/
-
+           
+         
         /* 아이템 얻기 */
         if(this.player.player.x >=this.npc9.x -100 && this.npc9.x +100 >= this.player.player.x && gameState.stage == 6){
             if(this.npcTalk) { //유황불에 태워버려요
                 this.npcTalk = undefined;
                 this.player.playerPaused = true;
                 this.stage4_1();
-                console.log('대사 몇번나오니');
             }
         }
 
@@ -663,7 +587,6 @@ export default class FourthStage extends BaseStage {
         }
 
         if(this.codeComplied) {
-            console.log('컴파일 사라지는 용의 x키');
             this.codeComplied = false;
 
             if(this.msg==this.correct_msg){//답은 맞음
@@ -683,7 +606,6 @@ export default class FourthStage extends BaseStage {
         }
 
         if(this.codeError && this.keyX.isDown) { 
-            console.log('Error 사라지는 용의 x키');
             this.codeError = false;
 
             this.textBox.setVisible(false);
@@ -700,7 +622,6 @@ export default class FourthStage extends BaseStage {
             this.pressX_1.y = this.player.player.y-100;
             this.pressX_1.setVisible(true);
             if (this.keyX.isDown){
-                console.log("[맵이동] stage3_0 으로");
                 this.command.remove_phone(this);
                 this.scene.switch('third_stage_0'); 
             }
@@ -715,7 +636,6 @@ export default class FourthStage extends BaseStage {
     }
 
     get_type_specifier() {
-        console.log('get_type_specifier 함수 호출');
         this.unique_codepiece_string_arr = [];
         this.unique_codepiece_string_arr[this.unique_codepiece_string_arr.length] = '%d';
         this.unique_codepiece_string_arr[this.unique_codepiece_string_arr.length] = '%s';
@@ -729,7 +649,6 @@ export default class FourthStage extends BaseStage {
 
     makeDropzone(x,y,width) {
         this.zone  = this.add.zone(x, y, width, 25).setRectangleDropZone(width, 25);
-        console.log('드랍존 생성!',this.zone);
         this.graphics = this.add.graphics();
         graphics = this.graphics;
         graphics.lineStyle(2, 0xffff00);
@@ -750,10 +669,8 @@ export default class FourthStage extends BaseStage {
         });
     
         this.input.once('drop', function (pointer, gameObject, dropZone) {
-            console.log("stagedrop");
             gameObject.x = dropZone.x;
             gameObject.y = dropZone.y;
-            //console.log(gameObject.x,gameObject.y)
 
             droppedText = gameObject._text;
 
@@ -788,7 +705,6 @@ export default class FourthStage extends BaseStage {
         .load(this.dialog.stage4_1, this.dialog)
         .start();
         seq.on('complete', () => {
-            console.log('대사끝');
             this.player.playerPaused = false;
             this.add_mini_inven();
             this.get_type_specifier();
@@ -852,7 +768,6 @@ export default class FourthStage extends BaseStage {
     }
 
 
-
     stage4_q_3(){
         this.deleteDropzone();
         this.dialog.visible(false);
@@ -876,7 +791,6 @@ export default class FourthStage extends BaseStage {
         seq.on('complete', () => {
         });
     }
-
 
 
     stage4_q_4(){
@@ -1037,7 +951,6 @@ export default class FourthStage extends BaseStage {
         .load(this.dialog.stage4_11, this.dialog)
         .start();
         seq.on('complete', () => {  
-            console.log("clear");
             
             this.questbox.setVisible(false);
             this.quest_text2.setVisible(false);
@@ -1077,7 +990,6 @@ export default class FourthStage extends BaseStage {
         .load(this.dialog.stage4_13, this.dialog)
         .start();
         seq.on('complete', () => {  
-            console.log("clear");
             this.player.playerPaused=false;
             this.questbox.setVisible(false);
             this.quest_text2.setVisible(false);
@@ -1097,8 +1009,6 @@ export default class FourthStage extends BaseStage {
 
     complied(scene,msg) { //일단 코드 실행하면 무조건 실행된다.
         //complied를 호출하는 코드가 command의 constructure에 있음, constructure에서 scene으로 stage1을 받아왔었음. 그래서??? complied를 호출할때 인자로 scene을 넣어줬음.
-        //console.log(scene.out);
-        console.log("compiled");
         this.msg=msg;
         if(msg==this.correct_msg){
             this.command.remove_phone(this);
@@ -1151,7 +1061,6 @@ export default class FourthStage extends BaseStage {
     }
 
     add_mini_inven() {
-        console.log("here");
         this.mini_inventory = this.add.graphics();
         this.mini_inventory.lineStyle(3, 0xFFB569, 1);
         this.mini_inventory.fillStyle(0xFCE5CD, 1);
@@ -1171,10 +1080,8 @@ export default class FourthStage extends BaseStage {
     mini_inven_update() {
         this.mini_inventoryBody.x = this.worldView.x;
         if(this.invenIn) { // 열려있을 때
-            //console.log("here", this.mini_inventoryBody.x, this.mini_inventoryBody.y);
             this.mini_inventoryBody.y = 0; // 와 왜 0으로 해야 그 위치로 가는거지?? 이유를 모르겠네.. 이거 setvisible로 처리해도 될 것 같긴한데 앞에 인벤 짤때 y좌표로 해놨길래 그냥 이것도 이렇게 해놨습니다!
         } else { // 닫혀있을 때
-            //console.log("there", this.mini_inventoryBody.x, this.mini_inventoryBody.y);
             this.mini_inventoryBody.y = 600;
         }
         //this.unique_code_piece.updownwithinven(this,this.invenIn); // 코드조각 인벤 따라가도록

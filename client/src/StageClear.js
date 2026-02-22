@@ -9,7 +9,6 @@ export default class StageClear extends Phaser.Scene {
             // 스테이지 진행 상태를 localStorage로 증가
             const current = parseInt(localStorage.getItem('codingHell_stage') || '0');
             localStorage.setItem('codingHell_stage', current + 1);
-            console.log("Stage Clear! 현재 스테이지:", current + 1);
         });
     }
 }
