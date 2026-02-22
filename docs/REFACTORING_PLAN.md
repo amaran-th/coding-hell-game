@@ -519,14 +519,14 @@ class Dialog {
         (ZeroStage, FirstStage~SixthStage, ThirdStage_0)
     [x] index.html script 태그 7개 → 2개
 
-[ ] Phase 4: 대사 데이터 분리
-    [ ] dialogues/*.json 생성
-    [ ] Dialog.ts 데이터 로딩 방식 변경
+[x] Phase 4: 대사 데이터 분리                      ← 완료
+    [x] dialogues/*.json 생성 (stage0~6, final 8개 파일)
+    [x] Dialog.js 하드코딩 배열 제거 → JSON import + Object.assign
 
-[ ] Phase 5: 정리
-    [ ] console.log 제거
-    [ ] 주석 코드 삭제
-    [ ] README.md 갱신
+[x] Phase 5: 정리                                  ← 완료
+    [x] console.log 제거 (132개, 15개 파일)
+    [x] 주석 코드 삭제 (534줄, 11개 파일)
+    [x] README.md 갱신
 
 [x] Phase 3 잔여 (UniqueCodePiece ES 모듈 전환)  ← 완료
     [x] client/src/UniqueCodepiece.js 생성 (update() 배열 기반으로 재작성)
@@ -692,9 +692,8 @@ const result = await compileCode(code);
 <script src="/assets/js/UniqueCodepiece.js"></script>
 <script type="module" src="/src/main.js"></script>
 
-<!-- 수정 후: 2개 (UniqueCodePiece는 FourthStage/FifthStage 의존성으로 유지) -->
+<!-- 수정 후: 2개 -->
 <script src="/assets/js/phaser.min.js"></script>
-<script src="/assets/js/UniqueCodepiece.js"></script>
 <script type="module" src="/src/main.js"></script>
 ```
 
@@ -714,12 +713,12 @@ const result = await compileCode(code);
 
 ---
 
-### Phase 3 잔여 — UniqueCodePiece ES 모듈 전환 (미완료)
+### Phase 3 잔여 — UniqueCodePiece ES 모듈 전환 (완료)
 
-FourthStage, FifthStage에서 `UniqueCodePiece`를 전역 클래스로 사용 중.
-전환하려면 `client/src/UniqueCodepiece.js` 생성 후
-해당 스테이지에서 `import UniqueCodePiece from '../UniqueCodepiece.js'` 추가 필요.
-그 전까지는 `public/assets/js/UniqueCodepiece.js` + `globals.d.ts` 전역 선언 유지.
+- `client/src/UniqueCodepiece.js` 생성: `update()`를 `scene.dragAndDropZones[]`, `scene.codeZones[]`, `scene.dropZoneOffsets[]` 기반으로 재작성
+- `FourthStage.js`, `FifthStage.js`에 `import UniqueCodePiece from '../UniqueCodepiece.js'` 추가
+- `index.html`에서 `UniqueCodepiece.js` 전역 태그 제거 → script 태그 2개로 정리
+- `globals.d.ts`에서 `UniqueCodePiece` 전역 선언 제거
 
 ---
 
