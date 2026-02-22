@@ -1,8 +1,6 @@
 node_modules
-
 package-lock.json
-
-config
-
-test.c
-a.out
+dist
+.env
+_compile_*.c
+_compile_*
