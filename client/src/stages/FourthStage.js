@@ -6,6 +6,7 @@ import DragAndDrop from "../DragAndDrop.js";
 import BaseStage from "../BaseStage.js";
 import StageManager from "../StageManager.js";
 import { gameState } from "../gameState.js";
+import UniqueCodePiece from "../UniqueCodepiece.js";
 
 var droppedText; //드랍된 텍스트 무엇인지 판별할때 gameobject._text 값 저장하는 용으로 쓰임
 var graphics; //퀴즈 넘어갈때마다 드랍존 지워야 해서 전역으로 뺐음

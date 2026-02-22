@@ -6,6 +6,7 @@ import DragAndDrop from "../DragAndDrop.js";
 import BaseStage from "../BaseStage.js";
 import StageManager from "../StageManager.js";
 import { gameState } from "../gameState.js";
+import UniqueCodePiece from "../UniqueCodepiece.js";
 
 var inZone5_1;
 var inZone5_2;
